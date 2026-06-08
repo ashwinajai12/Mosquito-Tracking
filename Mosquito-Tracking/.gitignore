@@ -1,0 +1,17 @@
+# Large binaries — kept out of git (shared separately via cloud/Drive)
+# Overlay/raw videos (~1 GB) and model weights (~93 MB)
+*.mp4
+*.avi
+*.pt
+*.pth
+
+# DLC heavy prediction artifacts (CSVs ARE tracked; these are not)
+*.pickle
+*_full.pickle
+*_meta.pickle
+
+# Python / OS cruft
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

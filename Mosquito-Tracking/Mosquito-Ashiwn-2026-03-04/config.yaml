@@ -1,0 +1,160 @@
+# Project definitions (do not edit)
+Task: Mosquito
+scorer: Ashiwn
+date: Mar4
+multianimalproject: false
+identity:
+
+
+# Project path (change when moving around)
+project_path: "/Users/ashwinajai/Library/Mobile Documents/com~apple~CloudDocs/Documents/Mosquito-Handoff/Mosquito-Ashiwn-2026-03-04"
+
+
+# Default DeepLabCut engine to use for shuffle creation (either pytorch or tensorflow)
+engine: pytorch
+
+
+# Annotation data set configuration (and individual video cropping parameters)
+video_sets:
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/Mosquito-Ashiwn-2026-03-04/videos/Mosquito-Cam_m2_id12_000000.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/Mosquito-Ashiwn-2026-03-04/videos/Mosquito-Cam_m2_id12_000001.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000002.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000003.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000004.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000005.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000006.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000007.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000008.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000009.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000010.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000011.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000012.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000013.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000014.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000015.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000016.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000017.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000018.mp4:
+    crop: 0, 192, 0, 192
+  /Users/ashwinajai/Documents/Mosquito 
+    Behavior/OneDrive_1_3-31-2026/Mosquito-Cam_m2_id12_000019.mp4:
+    crop: 0, 192, 0, 192
+bodyparts:
+- Head
+- Front_R_Base
+- Front_R_Knee
+- Front_L_Base
+- Front_L_Knee
+- Mid_R_Base
+- Mid_R_Knee
+- Mid_L_Base
+- Mid_L_Knee
+- Hind_R_Base
+- Hind_R_Knee
+- Hind_L_Base
+- Hind_L_Knee
+- Abdomen_tip
+
+
+# Fraction of video to start/stop when extracting frames for labeling/refinement
+start: 0
+stop: 1
+numframes2pick: 50
+
+
+# Plotting configuration
+skeleton:
+- - Head
+  - Front_R_Base
+- - Head
+  - Front_L_Base
+- - Front_R_Base
+  - Front_R_Knee
+- - Front_L_Base
+  - Front_L_Knee
+- - Mid_R_Base
+  - Mid_R_Knee
+- - Mid_L_Base
+  - Mid_L_Knee
+- - Hind_R_Base
+  - Hind_R_Knee
+- - Hind_L_Base
+  - Hind_L_Knee
+- - Hind_R_Base
+  - Abdomen_tip
+- - Hind_L_Base
+  - Abdomen_tip
+skeleton_color: black
+pcutoff: 0.6
+dotsize: 2
+alphavalue: 0.7
+colormap: rainbow
+
+
+# Training,Evaluation and Analysis configuration
+TrainingFraction:
+- 0.95
+iteration: 1
+default_net_type: resnet_50
+default_augmenter: default
+snapshotindex: -1
+detector_snapshotindex: -1
+batch_size: 8
+detector_batch_size: 1
+
+
+# Cropping Parameters (for analysis and outlier frame detection)
+cropping: false
+#if cropping is true for analysis, then set the values here:
+x1: 0
+x2: 640
+y1: 277
+y2: 624
+
+
+# Refinement configuration (parameters from annotation dataset configuration also relevant in this stage)
+corner2move2:
+- 50
+- 50
+move2corner: true
+
+
+# Conversion tables to fine-tune SuperAnimal weights
+SuperAnimalConversionTables:

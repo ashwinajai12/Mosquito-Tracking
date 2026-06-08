@@ -1,0 +1,1861 @@
+2026-04-14 23:44:00 Training with configuration:
+2026-04-14 23:44:00 data:
+2026-04-14 23:44:00   bbox_margin: 20
+2026-04-14 23:44:00   colormode: RGB
+2026-04-14 23:44:00   inference:
+2026-04-14 23:44:00     normalize_images: True
+2026-04-14 23:44:00   train:
+2026-04-14 23:44:00     affine:
+2026-04-14 23:44:00       p: 0.5
+2026-04-14 23:44:00       rotation: 30
+2026-04-14 23:44:00       scaling: [0.5, 1.25]
+2026-04-14 23:44:00       translation: 0
+2026-04-14 23:44:00     crop_sampling:
+2026-04-14 23:44:00       width: 448
+2026-04-14 23:44:00       height: 448
+2026-04-14 23:44:00       max_shift: 0.1
+2026-04-14 23:44:00       method: hybrid
+2026-04-14 23:44:00     gaussian_noise: 12.75
+2026-04-14 23:44:00     motion_blur: True
+2026-04-14 23:44:00     normalize_images: True
+2026-04-14 23:44:00 device: auto
+2026-04-14 23:44:00 inference:
+2026-04-14 23:44:00   multithreading:
+2026-04-14 23:44:00     enabled: True
+2026-04-14 23:44:00     queue_length: 4
+2026-04-14 23:44:00     timeout: 30.0
+2026-04-14 23:44:00   compile:
+2026-04-14 23:44:00     enabled: False
+2026-04-14 23:44:00     backend: inductor
+2026-04-14 23:44:00   autocast:
+2026-04-14 23:44:00     enabled: False
+2026-04-14 23:44:00 metadata:
+2026-04-14 23:44:00   project_path: /Users/ashwinajai/Library/Mobile Documents/com~apple~CloudDocs/Documents/Mosquito Behavior/Mosquito-Ashiwn-2026-03-04
+2026-04-14 23:44:00   pose_config_path: /Users/ashwinajai/Library/Mobile Documents/com~apple~CloudDocs/Documents/Mosquito Behavior/Mosquito-Ashiwn-2026-03-04/dlc-models-pytorch/iteration-1/MosquitoMar4-trainset95shuffle1/train/pytorch_config.yaml
+2026-04-14 23:44:00   bodyparts: ['Head', 'Front_R_Base', 'Front_R_Knee', 'Front_L_Base', 'Front_L_Knee', 'Mid_R_Base', 'Mid_R_Knee', 'Mid_L_Base', 'Mid_L_Knee', 'Hind_R_Base', 'Hind_R_Knee', 'Hind_L_Base', 'Hind_L_Knee', 'Abdomen_tip']
+2026-04-14 23:44:00   unique_bodyparts: []
+2026-04-14 23:44:00   individuals: ['animal']
+2026-04-14 23:44:00   with_identity: None
+2026-04-14 23:44:00 method: bu
+2026-04-14 23:44:00 model:
+2026-04-14 23:44:00   backbone:
+2026-04-14 23:44:00     type: ResNet
+2026-04-14 23:44:00     model_name: resnet50_gn
+2026-04-14 23:44:00     output_stride: 16
+2026-04-14 23:44:00     freeze_bn_stats: False
+2026-04-14 23:44:00     freeze_bn_weights: False
+2026-04-14 23:44:00   backbone_output_channels: 2048
+2026-04-14 23:44:00   heads:
+2026-04-14 23:44:00     bodypart:
+2026-04-14 23:44:00       type: HeatmapHead
+2026-04-14 23:44:00       weight_init: normal
+2026-04-14 23:44:00       predictor:
+2026-04-14 23:44:00         type: HeatmapPredictor
+2026-04-14 23:44:00         apply_sigmoid: False
+2026-04-14 23:44:00         clip_scores: True
+2026-04-14 23:44:00         location_refinement: True
+2026-04-14 23:44:00         locref_std: 7.2801
+2026-04-14 23:44:00       target_generator:
+2026-04-14 23:44:00         type: HeatmapGaussianGenerator
+2026-04-14 23:44:00         num_heatmaps: 14
+2026-04-14 23:44:00         pos_dist_thresh: 17
+2026-04-14 23:44:00         heatmap_mode: KEYPOINT
+2026-04-14 23:44:00         gradient_masking: False
+2026-04-14 23:44:00         generate_locref: True
+2026-04-14 23:44:00         locref_std: 7.2801
+2026-04-14 23:44:00       criterion:
+2026-04-14 23:44:00         heatmap:
+2026-04-14 23:44:00           type: WeightedMSECriterion
+2026-04-14 23:44:00           weight: 1.0
+2026-04-14 23:44:00         locref:
+2026-04-14 23:44:00           type: WeightedHuberCriterion
+2026-04-14 23:44:00           weight: 0.05
+2026-04-14 23:44:00       heatmap_config:
+2026-04-14 23:44:00         channels: [2048, 14]
+2026-04-14 23:44:00         kernel_size: [3]
+2026-04-14 23:44:00         strides: [2]
+2026-04-14 23:44:00       locref_config:
+2026-04-14 23:44:00         channels: [2048, 28]
+2026-04-14 23:44:00         kernel_size: [3]
+2026-04-14 23:44:00         strides: [2]
+2026-04-14 23:44:00 net_type: resnet_50
+2026-04-14 23:44:00 runner:
+2026-04-14 23:44:00   type: PoseTrainingRunner
+2026-04-14 23:44:00   gpus: None
+2026-04-14 23:44:00   key_metric: test.mAP
+2026-04-14 23:44:00   key_metric_asc: True
+2026-04-14 23:44:00   eval_interval: 10
+2026-04-14 23:44:00   optimizer:
+2026-04-14 23:44:00     type: AdamW
+2026-04-14 23:44:00     params:
+2026-04-14 23:44:00       lr: 0.0005
+2026-04-14 23:44:00   scheduler:
+2026-04-14 23:44:00     type: LRListScheduler
+2026-04-14 23:44:00     params:
+2026-04-14 23:44:00       lr_list: [[0.0001], [1e-05]]
+2026-04-14 23:44:00       milestones: [90, 120]
+2026-04-14 23:44:00   snapshots:
+2026-04-14 23:44:00     max_snapshots: 5
+2026-04-14 23:44:00     save_epochs: 25
+2026-04-14 23:44:00     save_optimizer_state: False
+2026-04-14 23:44:00 train_settings:
+2026-04-14 23:44:00   batch_size: 8
+2026-04-14 23:44:00   dataloader_workers: 0
+2026-04-14 23:44:00   dataloader_pin_memory: False
+2026-04-14 23:44:00   display_iters: 500
+2026-04-14 23:44:00   epochs: 2174
+2026-04-14 23:44:00   seed: 42
+2026-04-14 23:44:00 Loading pretrained weights from Hugging Face hub (timm/resnet50_gn.a1h_in1k)
+2026-04-14 23:44:01 HTTP Request: HEAD https://huggingface.co/timm/resnet50_gn.a1h_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-04-14 23:44:01 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 23:44:01 [timm/resnet50_gn.a1h_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-04-14 23:44:01 Data Transforms:
+2026-04-14 23:44:01   Training:   Compose([
+  Affine(always_apply=False, p=0.5, interpolation=1, mask_interpolation=0, cval=0, mode=0, scale={'x': (0.5, 1.25), 'y': (0.5, 1.25)}, translate_percent=None, translate_px={'x': (0, 0), 'y': (0, 0)}, rotate=(-30, 30), fit_output=False, shear={'x': (0.0, 0.0), 'y': (0.0, 0.0)}, cval_mask=0, keep_ratio=True, rotate_method='largest_box'),
+  PadIfNeeded(always_apply=True, p=1.0, min_height=448, min_width=448, pad_height_divisor=None, pad_width_divisor=None, position=PositionType.CENTER, border_mode=0, value=None, mask_value=None),
+  KeypointAwareCrop(always_apply=True, p=1.0, width=448, height=448, max_shift=0.1, crop_sampling='hybrid'),
+  MotionBlur(always_apply=False, p=0.5, blur_limit=(3, 7), allow_shifted=True),
+  GaussNoise(always_apply=False, p=0.5, var_limit=(0, 162.5625), per_channel=True, mean=0),
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-04-14 23:44:01   Validation: Compose([
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-04-14 23:44:01 Using 180 images and 10 for testing
+2026-04-14 23:44:01 
+Starting pose model training...
+--------------------------------------------------
+2026-04-14 23:44:25 Epoch 1/2174 (lr=0.0005), train loss 0.00900
+2026-04-14 23:44:48 Epoch 2/2174 (lr=0.0005), train loss 0.00293
+2026-04-14 23:45:11 Epoch 3/2174 (lr=0.0005), train loss 0.00208
+2026-04-14 23:45:34 Epoch 4/2174 (lr=0.0005), train loss 0.00171
+2026-04-14 23:45:57 Epoch 5/2174 (lr=0.0005), train loss 0.00155
+2026-04-14 23:46:21 Epoch 6/2174 (lr=0.0005), train loss 0.00143
+2026-04-14 23:46:45 Training with configuration:
+2026-04-14 23:46:45 data:
+2026-04-14 23:46:45   bbox_margin: 20
+2026-04-14 23:46:45   colormode: RGB
+2026-04-14 23:46:45   inference:
+2026-04-14 23:46:45     normalize_images: True
+2026-04-14 23:46:45   train:
+2026-04-14 23:46:45     affine:
+2026-04-14 23:46:45       p: 0.5
+2026-04-14 23:46:45       rotation: 30
+2026-04-14 23:46:45       scaling: [0.5, 1.25]
+2026-04-14 23:46:45       translation: 0
+2026-04-14 23:46:45     crop_sampling:
+2026-04-14 23:46:45       width: 448
+2026-04-14 23:46:45       height: 448
+2026-04-14 23:46:45       max_shift: 0.1
+2026-04-14 23:46:45       method: hybrid
+2026-04-14 23:46:45     gaussian_noise: 12.75
+2026-04-14 23:46:45     motion_blur: True
+2026-04-14 23:46:45     normalize_images: True
+2026-04-14 23:46:45 device: auto
+2026-04-14 23:46:45 inference:
+2026-04-14 23:46:45   multithreading:
+2026-04-14 23:46:45     enabled: True
+2026-04-14 23:46:45     queue_length: 4
+2026-04-14 23:46:45     timeout: 30.0
+2026-04-14 23:46:45   compile:
+2026-04-14 23:46:45     enabled: False
+2026-04-14 23:46:45     backend: inductor
+2026-04-14 23:46:45   autocast:
+2026-04-14 23:46:45     enabled: False
+2026-04-14 23:46:45 metadata:
+2026-04-14 23:46:45   project_path: /Users/ashwinajai/Library/Mobile Documents/com~apple~CloudDocs/Documents/Mosquito Behavior/Mosquito-Ashiwn-2026-03-04
+2026-04-14 23:46:45   pose_config_path: /Users/ashwinajai/Library/Mobile Documents/com~apple~CloudDocs/Documents/Mosquito Behavior/Mosquito-Ashiwn-2026-03-04/dlc-models-pytorch/iteration-1/MosquitoMar4-trainset95shuffle1/train/pytorch_config.yaml
+2026-04-14 23:46:45   bodyparts: ['Head', 'Front_R_Base', 'Front_R_Knee', 'Front_L_Base', 'Front_L_Knee', 'Mid_R_Base', 'Mid_R_Knee', 'Mid_L_Base', 'Mid_L_Knee', 'Hind_R_Base', 'Hind_R_Knee', 'Hind_L_Base', 'Hind_L_Knee', 'Abdomen_tip']
+2026-04-14 23:46:45   unique_bodyparts: []
+2026-04-14 23:46:45   individuals: ['animal']
+2026-04-14 23:46:45   with_identity: None
+2026-04-14 23:46:45 method: bu
+2026-04-14 23:46:45 model:
+2026-04-14 23:46:45   backbone:
+2026-04-14 23:46:45     type: ResNet
+2026-04-14 23:46:45     model_name: resnet50_gn
+2026-04-14 23:46:45     output_stride: 16
+2026-04-14 23:46:45     freeze_bn_stats: False
+2026-04-14 23:46:45     freeze_bn_weights: False
+2026-04-14 23:46:45   backbone_output_channels: 2048
+2026-04-14 23:46:45   heads:
+2026-04-14 23:46:45     bodypart:
+2026-04-14 23:46:45       type: HeatmapHead
+2026-04-14 23:46:45       weight_init: normal
+2026-04-14 23:46:45       predictor:
+2026-04-14 23:46:45         type: HeatmapPredictor
+2026-04-14 23:46:45         apply_sigmoid: False
+2026-04-14 23:46:45         clip_scores: True
+2026-04-14 23:46:45         location_refinement: True
+2026-04-14 23:46:45         locref_std: 7.2801
+2026-04-14 23:46:45       target_generator:
+2026-04-14 23:46:45         type: HeatmapGaussianGenerator
+2026-04-14 23:46:45         num_heatmaps: 14
+2026-04-14 23:46:45         pos_dist_thresh: 17
+2026-04-14 23:46:45         heatmap_mode: KEYPOINT
+2026-04-14 23:46:45         gradient_masking: False
+2026-04-14 23:46:45         generate_locref: True
+2026-04-14 23:46:45         locref_std: 7.2801
+2026-04-14 23:46:45       criterion:
+2026-04-14 23:46:45         heatmap:
+2026-04-14 23:46:45           type: WeightedMSECriterion
+2026-04-14 23:46:45           weight: 1.0
+2026-04-14 23:46:45         locref:
+2026-04-14 23:46:45           type: WeightedHuberCriterion
+2026-04-14 23:46:45           weight: 0.05
+2026-04-14 23:46:45       heatmap_config:
+2026-04-14 23:46:45         channels: [2048, 14]
+2026-04-14 23:46:45         kernel_size: [3]
+2026-04-14 23:46:45         strides: [2]
+2026-04-14 23:46:45       locref_config:
+2026-04-14 23:46:45         channels: [2048, 28]
+2026-04-14 23:46:45         kernel_size: [3]
+2026-04-14 23:46:45         strides: [2]
+2026-04-14 23:46:45 net_type: resnet_50
+2026-04-14 23:46:45 runner:
+2026-04-14 23:46:45   type: PoseTrainingRunner
+2026-04-14 23:46:45   gpus: None
+2026-04-14 23:46:45   key_metric: test.mAP
+2026-04-14 23:46:45   key_metric_asc: True
+2026-04-14 23:46:45   eval_interval: 10
+2026-04-14 23:46:45   optimizer:
+2026-04-14 23:46:45     type: AdamW
+2026-04-14 23:46:45     params:
+2026-04-14 23:46:45       lr: 0.0005
+2026-04-14 23:46:45   scheduler:
+2026-04-14 23:46:45     type: LRListScheduler
+2026-04-14 23:46:45     params:
+2026-04-14 23:46:45       lr_list: [[0.0001], [1e-05]]
+2026-04-14 23:46:45       milestones: [90, 120]
+2026-04-14 23:46:45   snapshots:
+2026-04-14 23:46:45     max_snapshots: 5
+2026-04-14 23:46:45     save_epochs: 25
+2026-04-14 23:46:45     save_optimizer_state: False
+2026-04-14 23:46:45 train_settings:
+2026-04-14 23:46:45   batch_size: 8
+2026-04-14 23:46:45   dataloader_workers: 0
+2026-04-14 23:46:45   dataloader_pin_memory: False
+2026-04-14 23:46:45   display_iters: 500
+2026-04-14 23:46:45   epochs: 1087
+2026-04-14 23:46:45   seed: 42
+2026-04-14 23:46:46 Loading pretrained weights from Hugging Face hub (timm/resnet50_gn.a1h_in1k)
+2026-04-14 23:46:46 HTTP Request: HEAD https://huggingface.co/timm/resnet50_gn.a1h_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-04-14 23:46:46 [timm/resnet50_gn.a1h_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-04-14 23:46:46 Data Transforms:
+2026-04-14 23:46:46   Training:   Compose([
+  Affine(always_apply=False, p=0.5, interpolation=1, mask_interpolation=0, cval=0, mode=0, scale={'x': (0.5, 1.25), 'y': (0.5, 1.25)}, translate_percent=None, translate_px={'x': (0, 0), 'y': (0, 0)}, rotate=(-30, 30), fit_output=False, shear={'x': (0.0, 0.0), 'y': (0.0, 0.0)}, cval_mask=0, keep_ratio=True, rotate_method='largest_box'),
+  PadIfNeeded(always_apply=True, p=1.0, min_height=448, min_width=448, pad_height_divisor=None, pad_width_divisor=None, position=PositionType.CENTER, border_mode=0, value=None, mask_value=None),
+  KeypointAwareCrop(always_apply=True, p=1.0, width=448, height=448, max_shift=0.1, crop_sampling='hybrid'),
+  MotionBlur(always_apply=False, p=0.5, blur_limit=(3, 7), allow_shifted=True),
+  GaussNoise(always_apply=False, p=0.5, var_limit=(0, 162.5625), per_channel=True, mean=0),
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-04-14 23:46:46   Validation: Compose([
+  Normalize(always_apply=False, p=1.0, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], max_pixel_value=255.0),
+], p=1.0, bbox_params={'format': 'coco', 'label_fields': ['bbox_labels'], 'min_area': 0.0, 'min_visibility': 0.0, 'min_width': 0.0, 'min_height': 0.0, 'check_each_transform': True}, keypoint_params={'format': 'xy', 'label_fields': ['class_labels'], 'remove_invisible': False, 'angle_in_degrees': True, 'check_each_transform': True}, additional_targets={}, is_check_shapes=True)
+2026-04-14 23:46:46 Using 180 images and 10 for testing
+2026-04-14 23:46:46 
+Starting pose model training...
+--------------------------------------------------
+2026-04-14 23:47:10 Epoch 1/1087 (lr=0.0005), train loss 0.00900
+2026-04-14 23:47:33 Epoch 2/1087 (lr=0.0005), train loss 0.00293
+2026-04-14 23:47:57 Epoch 3/1087 (lr=0.0005), train loss 0.00208
+2026-04-14 23:48:20 Epoch 4/1087 (lr=0.0005), train loss 0.00171
+2026-04-14 23:48:44 Epoch 5/1087 (lr=0.0005), train loss 0.00155
+2026-04-14 23:49:08 Epoch 6/1087 (lr=0.0005), train loss 0.00143
+2026-04-14 23:49:31 Epoch 7/1087 (lr=0.0005), train loss 0.00141
+2026-04-14 23:49:55 Epoch 8/1087 (lr=0.0005), train loss 0.00134
+2026-04-14 23:50:19 Epoch 9/1087 (lr=0.0005), train loss 0.00124
+2026-04-14 23:50:43 Training for epoch 10 done, starting evaluation
+2026-04-14 23:50:43 Epoch 10/1087 (lr=0.0005), train loss 0.00114, valid loss 0.00412
+2026-04-14 23:50:43 Model performance:
+2026-04-14 23:50:43   metrics/test.rmse:           3.53
+2026-04-14 23:50:43   metrics/test.rmse_pcutoff:   2.58
+2026-04-14 23:50:43   metrics/test.mAP:           91.06
+2026-04-14 23:50:43   metrics/test.mAR:           92.00
+2026-04-14 23:51:07 Epoch 11/1087 (lr=0.0005), train loss 0.00120
+2026-04-14 23:51:33 Epoch 12/1087 (lr=0.0005), train loss 0.00120
+2026-04-14 23:51:58 Epoch 13/1087 (lr=0.0005), train loss 0.00119
+2026-04-14 23:52:21 Epoch 14/1087 (lr=0.0005), train loss 0.00120
+2026-04-14 23:52:45 Epoch 15/1087 (lr=0.0005), train loss 0.00109
+2026-04-14 23:53:08 Epoch 16/1087 (lr=0.0005), train loss 0.00103
+2026-04-14 23:53:32 Epoch 17/1087 (lr=0.0005), train loss 0.00109
+2026-04-14 23:53:56 Epoch 18/1087 (lr=0.0005), train loss 0.00107
+2026-04-14 23:54:20 Epoch 19/1087 (lr=0.0005), train loss 0.00107
+2026-04-14 23:54:43 Training for epoch 20 done, starting evaluation
+2026-04-14 23:54:44 Epoch 20/1087 (lr=0.0005), train loss 0.00109, valid loss 0.00376
+2026-04-14 23:54:44 Model performance:
+2026-04-14 23:54:44   metrics/test.rmse:           3.38
+2026-04-14 23:54:44   metrics/test.rmse_pcutoff:   2.42
+2026-04-14 23:54:44   metrics/test.mAP:           92.11
+2026-04-14 23:54:44   metrics/test.mAR:           93.00
+2026-04-14 23:55:08 Epoch 21/1087 (lr=0.0005), train loss 0.00109
+2026-04-14 23:55:31 Epoch 22/1087 (lr=0.0005), train loss 0.00109
+2026-04-14 23:55:54 Epoch 23/1087 (lr=0.0005), train loss 0.00095
+2026-04-14 23:56:17 Epoch 24/1087 (lr=0.0005), train loss 0.00103
+2026-04-14 23:56:40 Epoch 25/1087 (lr=0.0005), train loss 0.00103
+2026-04-14 23:57:04 Epoch 26/1087 (lr=0.0005), train loss 0.00104
+2026-04-14 23:57:28 Epoch 27/1087 (lr=0.0005), train loss 0.00092
+2026-04-14 23:57:52 Epoch 28/1087 (lr=0.0005), train loss 0.00089
+2026-04-14 23:58:16 Epoch 29/1087 (lr=0.0005), train loss 0.00094
+2026-04-14 23:58:39 Training for epoch 30 done, starting evaluation
+2026-04-14 23:58:39 Epoch 30/1087 (lr=0.0005), train loss 0.00096, valid loss 0.00322
+2026-04-14 23:58:39 Model performance:
+2026-04-14 23:58:39   metrics/test.rmse:           3.44
+2026-04-14 23:58:39   metrics/test.rmse_pcutoff:   2.37
+2026-04-14 23:58:39   metrics/test.mAP:           91.26
+2026-04-14 23:58:39   metrics/test.mAR:           92.00
+2026-04-14 23:59:02 Epoch 31/1087 (lr=0.0005), train loss 0.00093
+2026-04-14 23:59:26 Epoch 32/1087 (lr=0.0005), train loss 0.00092
+2026-04-14 23:59:49 Epoch 33/1087 (lr=0.0005), train loss 0.00091
+2026-04-15 00:00:12 Epoch 34/1087 (lr=0.0005), train loss 0.00091
+2026-04-15 00:00:36 Epoch 35/1087 (lr=0.0005), train loss 0.00097
+2026-04-15 00:00:59 Epoch 36/1087 (lr=0.0005), train loss 0.00088
+2026-04-15 00:01:22 Epoch 37/1087 (lr=0.0005), train loss 0.00085
+2026-04-15 00:01:46 Epoch 38/1087 (lr=0.0005), train loss 0.00088
+2026-04-15 00:02:08 Epoch 39/1087 (lr=0.0005), train loss 0.00079
+2026-04-15 00:02:36 Training for epoch 40 done, starting evaluation
+2026-04-15 00:02:37 Epoch 40/1087 (lr=0.0005), train loss 0.00084, valid loss 0.00287
+2026-04-15 00:02:37 Model performance:
+2026-04-15 00:02:37   metrics/test.rmse:           3.12
+2026-04-15 00:02:37   metrics/test.rmse_pcutoff:   2.41
+2026-04-15 00:02:37   metrics/test.mAP:           91.96
+2026-04-15 00:02:37   metrics/test.mAR:           93.00
+2026-04-15 00:03:04 Epoch 41/1087 (lr=0.0005), train loss 0.00087
+2026-04-15 00:03:28 Epoch 42/1087 (lr=0.0005), train loss 0.00089
+2026-04-15 00:03:52 Epoch 43/1087 (lr=0.0005), train loss 0.00084
+2026-04-15 00:04:16 Epoch 44/1087 (lr=0.0005), train loss 0.00074
+2026-04-15 00:04:39 Epoch 45/1087 (lr=0.0005), train loss 0.00078
+2026-04-15 00:05:03 Epoch 46/1087 (lr=0.0005), train loss 0.00078
+2026-04-15 00:05:27 Epoch 47/1087 (lr=0.0005), train loss 0.00077
+2026-04-15 00:05:50 Epoch 48/1087 (lr=0.0005), train loss 0.00066
+2026-04-15 00:06:13 Epoch 49/1087 (lr=0.0005), train loss 0.00086
+2026-04-15 00:06:37 Training for epoch 50 done, starting evaluation
+2026-04-15 00:06:38 Epoch 50/1087 (lr=0.0005), train loss 0.00082, valid loss 0.00268
+2026-04-15 00:06:38 Model performance:
+2026-04-15 00:06:38   metrics/test.rmse:           3.30
+2026-04-15 00:06:38   metrics/test.rmse_pcutoff:   2.65
+2026-04-15 00:06:38   metrics/test.mAP:           90.24
+2026-04-15 00:06:38   metrics/test.mAR:           92.00
+2026-04-15 00:07:02 Epoch 51/1087 (lr=0.0005), train loss 0.00076
+2026-04-15 00:07:25 Epoch 52/1087 (lr=0.0005), train loss 0.00077
+2026-04-15 00:07:49 Epoch 53/1087 (lr=0.0005), train loss 0.00082
+2026-04-15 00:08:12 Epoch 54/1087 (lr=0.0005), train loss 0.00085
+2026-04-15 00:08:35 Epoch 55/1087 (lr=0.0005), train loss 0.00075
+2026-04-15 00:08:59 Epoch 56/1087 (lr=0.0005), train loss 0.00068
+2026-04-15 00:09:24 Epoch 57/1087 (lr=0.0005), train loss 0.00076
+2026-04-15 00:09:50 Epoch 58/1087 (lr=0.0005), train loss 0.00067
+2026-04-15 00:10:14 Epoch 59/1087 (lr=0.0005), train loss 0.00069
+2026-04-15 00:10:37 Training for epoch 60 done, starting evaluation
+2026-04-15 00:10:38 Epoch 60/1087 (lr=0.0005), train loss 0.00069, valid loss 0.00238
+2026-04-15 00:10:38 Model performance:
+2026-04-15 00:10:38   metrics/test.rmse:           3.17
+2026-04-15 00:10:38   metrics/test.rmse_pcutoff:   2.56
+2026-04-15 00:10:38   metrics/test.mAP:           91.94
+2026-04-15 00:10:38   metrics/test.mAR:           93.00
+2026-04-15 00:11:01 Epoch 61/1087 (lr=0.0005), train loss 0.00078
+2026-04-15 00:11:24 Epoch 62/1087 (lr=0.0005), train loss 0.00072
+2026-04-15 00:11:49 Epoch 63/1087 (lr=0.0005), train loss 0.00070
+2026-04-15 00:12:12 Epoch 64/1087 (lr=0.0005), train loss 0.00072
+2026-04-15 00:12:36 Epoch 65/1087 (lr=0.0005), train loss 0.00064
+2026-04-15 00:12:59 Epoch 66/1087 (lr=0.0005), train loss 0.00072
+2026-04-15 00:13:22 Epoch 67/1087 (lr=0.0005), train loss 0.00069
+2026-04-15 00:13:45 Epoch 68/1087 (lr=0.0005), train loss 0.00082
+2026-04-15 00:14:09 Epoch 69/1087 (lr=0.0005), train loss 0.00068
+2026-04-15 00:14:32 Training for epoch 70 done, starting evaluation
+2026-04-15 00:14:33 Epoch 70/1087 (lr=0.0005), train loss 0.00066, valid loss 0.00211
+2026-04-15 00:14:33 Model performance:
+2026-04-15 00:14:33   metrics/test.rmse:           3.11
+2026-04-15 00:14:33   metrics/test.rmse_pcutoff:   2.69
+2026-04-15 00:14:33   metrics/test.mAP:           90.97
+2026-04-15 00:14:33   metrics/test.mAR:           92.00
+2026-04-15 00:14:56 Epoch 71/1087 (lr=0.0005), train loss 0.00072
+2026-04-15 00:15:19 Epoch 72/1087 (lr=0.0005), train loss 0.00060
+2026-04-15 00:15:42 Epoch 73/1087 (lr=0.0005), train loss 0.00063
+2026-04-15 00:16:05 Epoch 74/1087 (lr=0.0005), train loss 0.00066
+2026-04-15 00:16:29 Epoch 75/1087 (lr=0.0005), train loss 0.00063
+2026-04-15 00:16:53 Epoch 76/1087 (lr=0.0005), train loss 0.00060
+2026-04-15 00:17:16 Epoch 77/1087 (lr=0.0005), train loss 0.00067
+2026-04-15 00:17:40 Epoch 78/1087 (lr=0.0005), train loss 0.00063
+2026-04-15 00:18:06 Epoch 79/1087 (lr=0.0005), train loss 0.00063
+2026-04-15 00:18:30 Training for epoch 80 done, starting evaluation
+2026-04-15 00:18:31 Epoch 80/1087 (lr=0.0005), train loss 0.00070, valid loss 0.00218
+2026-04-15 00:18:31 Model performance:
+2026-04-15 00:18:31   metrics/test.rmse:           3.10
+2026-04-15 00:18:31   metrics/test.rmse_pcutoff:   2.88
+2026-04-15 00:18:31   metrics/test.mAP:           92.23
+2026-04-15 00:18:31   metrics/test.mAR:           93.00
+2026-04-15 00:18:54 Epoch 81/1087 (lr=0.0005), train loss 0.00067
+2026-04-15 00:19:18 Epoch 82/1087 (lr=0.0005), train loss 0.00061
+2026-04-15 00:19:42 Epoch 83/1087 (lr=0.0005), train loss 0.00061
+2026-04-15 00:20:08 Epoch 84/1087 (lr=0.0005), train loss 0.00058
+2026-04-15 00:20:31 Epoch 85/1087 (lr=0.0005), train loss 0.00056
+2026-04-15 00:20:54 Epoch 86/1087 (lr=0.0005), train loss 0.00065
+2026-04-15 00:21:17 Epoch 87/1087 (lr=0.0005), train loss 0.00059
+2026-04-15 00:21:40 Epoch 88/1087 (lr=0.0005), train loss 0.00054
+2026-04-15 00:26:32 Epoch 89/1087 (lr=0.0005), train loss 0.00054
+2026-04-15 00:27:02 Training for epoch 90 done, starting evaluation
+2026-04-15 00:27:03 Epoch 90/1087 (lr=0.0001), train loss 0.00052, valid loss 0.00199
+2026-04-15 00:27:03 Model performance:
+2026-04-15 00:27:03   metrics/test.rmse:           3.03
+2026-04-15 00:27:03   metrics/test.rmse_pcutoff:   2.71
+2026-04-15 00:27:03   metrics/test.mAP:           91.96
+2026-04-15 00:27:03   metrics/test.mAR:           93.00
+2026-04-15 00:27:33 Epoch 91/1087 (lr=0.0001), train loss 0.00056
+2026-04-15 00:28:03 Epoch 92/1087 (lr=0.0001), train loss 0.00045
+2026-04-15 00:28:33 Epoch 93/1087 (lr=0.0001), train loss 0.00041
+2026-04-15 00:29:03 Epoch 94/1087 (lr=0.0001), train loss 0.00039
+2026-04-15 00:29:33 Epoch 95/1087 (lr=0.0001), train loss 0.00045
+2026-04-15 00:30:02 Epoch 96/1087 (lr=0.0001), train loss 0.00042
+2026-04-15 00:30:32 Epoch 97/1087 (lr=0.0001), train loss 0.00044
+2026-04-15 00:31:03 Epoch 98/1087 (lr=0.0001), train loss 0.00041
+2026-04-15 00:31:32 Epoch 99/1087 (lr=0.0001), train loss 0.00045
+2026-04-15 00:32:02 Training for epoch 100 done, starting evaluation
+2026-04-15 00:32:03 Epoch 100/1087 (lr=0.0001), train loss 0.00044, valid loss 0.00185
+2026-04-15 00:32:03 Model performance:
+2026-04-15 00:32:03   metrics/test.rmse:           2.89
+2026-04-15 00:32:03   metrics/test.rmse_pcutoff:   2.53
+2026-04-15 00:32:03   metrics/test.mAP:           92.61
+2026-04-15 00:32:03   metrics/test.mAR:           93.00
+2026-04-15 00:32:34 Epoch 101/1087 (lr=0.0001), train loss 0.00043
+2026-04-15 00:33:04 Epoch 102/1087 (lr=0.0001), train loss 0.00046
+2026-04-15 00:33:34 Epoch 103/1087 (lr=0.0001), train loss 0.00046
+2026-04-15 00:34:04 Epoch 104/1087 (lr=0.0001), train loss 0.00041
+2026-04-15 00:34:35 Epoch 105/1087 (lr=0.0001), train loss 0.00044
+2026-04-15 00:35:02 Epoch 106/1087 (lr=0.0001), train loss 0.00044
+2026-04-15 00:35:26 Epoch 107/1087 (lr=0.0001), train loss 0.00038
+2026-04-15 00:35:48 Epoch 108/1087 (lr=0.0001), train loss 0.00044
+2026-04-15 00:36:11 Epoch 109/1087 (lr=0.0001), train loss 0.00042
+2026-04-15 00:36:34 Training for epoch 110 done, starting evaluation
+2026-04-15 00:36:35 Epoch 110/1087 (lr=0.0001), train loss 0.00040, valid loss 0.00184
+2026-04-15 00:36:35 Model performance:
+2026-04-15 00:36:35   metrics/test.rmse:           2.89
+2026-04-15 00:36:35   metrics/test.rmse_pcutoff:   2.53
+2026-04-15 00:36:35   metrics/test.mAP:           91.45
+2026-04-15 00:36:35   metrics/test.mAR:           93.00
+2026-04-15 00:36:58 Epoch 111/1087 (lr=0.0001), train loss 0.00045
+2026-04-15 00:37:21 Epoch 112/1087 (lr=0.0001), train loss 0.00040
+2026-04-15 00:37:44 Epoch 113/1087 (lr=0.0001), train loss 0.00038
+2026-04-15 00:38:07 Epoch 114/1087 (lr=0.0001), train loss 0.00037
+2026-04-15 00:38:30 Epoch 115/1087 (lr=0.0001), train loss 0.00042
+2026-04-15 00:38:53 Epoch 116/1087 (lr=0.0001), train loss 0.00041
+2026-04-15 00:39:16 Epoch 117/1087 (lr=0.0001), train loss 0.00034
+2026-04-15 00:39:39 Epoch 118/1087 (lr=0.0001), train loss 0.00040
+2026-04-15 00:40:02 Epoch 119/1087 (lr=0.0001), train loss 0.00038
+2026-04-15 00:40:26 Training for epoch 120 done, starting evaluation
+2026-04-15 00:40:27 Epoch 120/1087 (lr=1e-05), train loss 0.00038, valid loss 0.00176
+2026-04-15 00:40:27 Model performance:
+2026-04-15 00:40:27   metrics/test.rmse:           2.57
+2026-04-15 00:40:27   metrics/test.rmse_pcutoff:   2.46
+2026-04-15 00:40:27   metrics/test.mAP:           93.38
+2026-04-15 00:40:27   metrics/test.mAR:           94.00
+2026-04-15 00:40:51 Epoch 121/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:41:15 Epoch 122/1087 (lr=1e-05), train loss 0.00040
+2026-04-15 00:41:39 Epoch 123/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 00:42:02 Epoch 124/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 00:42:31 Epoch 125/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:42:56 Epoch 126/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 00:43:20 Epoch 127/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:43:43 Epoch 128/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:44:07 Epoch 129/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:44:30 Training for epoch 130 done, starting evaluation
+2026-04-15 00:44:30 Epoch 130/1087 (lr=1e-05), train loss 0.00038, valid loss 0.00179
+2026-04-15 00:44:30 Model performance:
+2026-04-15 00:44:30   metrics/test.rmse:           2.81
+2026-04-15 00:44:30   metrics/test.rmse_pcutoff:   2.49
+2026-04-15 00:44:30   metrics/test.mAP:           92.49
+2026-04-15 00:44:30   metrics/test.mAR:           93.00
+2026-04-15 00:44:53 Epoch 131/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 00:45:16 Epoch 132/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 00:45:39 Epoch 133/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 00:46:03 Epoch 134/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 00:46:26 Epoch 135/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:46:51 Epoch 136/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 00:47:15 Epoch 137/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:47:39 Epoch 138/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:48:07 Epoch 139/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 00:48:30 Training for epoch 140 done, starting evaluation
+2026-04-15 00:48:30 Epoch 140/1087 (lr=1e-05), train loss 0.00034, valid loss 0.00180
+2026-04-15 00:48:30 Model performance:
+2026-04-15 00:48:30   metrics/test.rmse:           2.83
+2026-04-15 00:48:30   metrics/test.rmse_pcutoff:   2.50
+2026-04-15 00:48:30   metrics/test.mAP:           92.49
+2026-04-15 00:48:30   metrics/test.mAR:           93.00
+2026-04-15 00:48:54 Epoch 141/1087 (lr=1e-05), train loss 0.00039
+2026-04-15 00:49:17 Epoch 142/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 00:49:41 Epoch 143/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 00:50:04 Epoch 144/1087 (lr=1e-05), train loss 0.00040
+2026-04-15 00:50:28 Epoch 145/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 00:50:52 Epoch 146/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 00:51:15 Epoch 147/1087 (lr=1e-05), train loss 0.00039
+2026-04-15 00:51:38 Epoch 148/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 00:52:02 Epoch 149/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:52:26 Training for epoch 150 done, starting evaluation
+2026-04-15 00:52:26 Epoch 150/1087 (lr=1e-05), train loss 0.00032, valid loss 0.00180
+2026-04-15 00:52:26 Model performance:
+2026-04-15 00:52:26   metrics/test.rmse:           2.85
+2026-04-15 00:52:26   metrics/test.rmse_pcutoff:   2.32
+2026-04-15 00:52:26   metrics/test.mAP:           92.36
+2026-04-15 00:52:26   metrics/test.mAR:           93.00
+2026-04-15 00:52:50 Epoch 151/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 00:53:13 Epoch 152/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:53:37 Epoch 153/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 00:54:01 Epoch 154/1087 (lr=1e-05), train loss 0.00039
+2026-04-15 00:54:25 Epoch 155/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 00:54:49 Epoch 156/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:55:12 Epoch 157/1087 (lr=1e-05), train loss 0.00039
+2026-04-15 00:55:35 Epoch 158/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 00:55:59 Epoch 159/1087 (lr=1e-05), train loss 0.00041
+2026-04-15 00:56:23 Training for epoch 160 done, starting evaluation
+2026-04-15 00:56:23 Epoch 160/1087 (lr=1e-05), train loss 0.00037, valid loss 0.00179
+2026-04-15 00:56:23 Model performance:
+2026-04-15 00:56:23   metrics/test.rmse:           2.85
+2026-04-15 00:56:23   metrics/test.rmse_pcutoff:   2.33
+2026-04-15 00:56:23   metrics/test.mAP:           92.49
+2026-04-15 00:56:23   metrics/test.mAR:           93.00
+2026-04-15 00:56:47 Epoch 161/1087 (lr=1e-05), train loss 0.00041
+2026-04-15 00:57:11 Epoch 162/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 00:57:35 Epoch 163/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 00:57:58 Epoch 164/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 00:58:21 Epoch 165/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 00:58:47 Epoch 166/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 00:59:12 Epoch 167/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 00:59:36 Epoch 168/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 01:00:00 Epoch 169/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:00:23 Training for epoch 170 done, starting evaluation
+2026-04-15 01:00:24 Epoch 170/1087 (lr=1e-05), train loss 0.00035, valid loss 0.00178
+2026-04-15 01:00:24 Model performance:
+2026-04-15 01:00:24   metrics/test.rmse:           2.85
+2026-04-15 01:00:24   metrics/test.rmse_pcutoff:   2.32
+2026-04-15 01:00:24   metrics/test.mAP:           92.49
+2026-04-15 01:00:24   metrics/test.mAR:           93.00
+2026-04-15 01:00:47 Epoch 171/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:01:11 Epoch 172/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:01:34 Epoch 173/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:01:58 Epoch 174/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:02:22 Epoch 175/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:02:46 Epoch 176/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:03:09 Epoch 177/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:03:34 Epoch 178/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 01:03:58 Epoch 179/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:04:21 Training for epoch 180 done, starting evaluation
+2026-04-15 01:04:22 Epoch 180/1087 (lr=1e-05), train loss 0.00036, valid loss 0.00179
+2026-04-15 01:04:22 Model performance:
+2026-04-15 01:04:22   metrics/test.rmse:           2.85
+2026-04-15 01:04:22   metrics/test.rmse_pcutoff:   2.52
+2026-04-15 01:04:22   metrics/test.mAP:           92.49
+2026-04-15 01:04:22   metrics/test.mAR:           93.00
+2026-04-15 01:04:46 Epoch 181/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:05:10 Epoch 182/1087 (lr=1e-05), train loss 0.00040
+2026-04-15 01:05:33 Epoch 183/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 01:05:57 Epoch 184/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 01:06:21 Epoch 185/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:06:44 Epoch 186/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:07:12 Epoch 187/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:07:37 Epoch 188/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:08:01 Epoch 189/1087 (lr=1e-05), train loss 0.00038
+2026-04-15 01:08:26 Training for epoch 190 done, starting evaluation
+2026-04-15 01:08:26 Epoch 190/1087 (lr=1e-05), train loss 0.00034, valid loss 0.00178
+2026-04-15 01:08:26 Model performance:
+2026-04-15 01:08:26   metrics/test.rmse:           2.81
+2026-04-15 01:08:26   metrics/test.rmse_pcutoff:   2.04
+2026-04-15 01:08:26   metrics/test.mAP:           92.49
+2026-04-15 01:08:26   metrics/test.mAR:           93.00
+2026-04-15 01:08:50 Epoch 191/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:09:13 Epoch 192/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:09:37 Epoch 193/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:10:05 Epoch 194/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:10:32 Epoch 195/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:10:55 Epoch 196/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:11:18 Epoch 197/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:11:42 Epoch 198/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:12:05 Epoch 199/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:12:30 Training for epoch 200 done, starting evaluation
+2026-04-15 01:12:31 Epoch 200/1087 (lr=1e-05), train loss 0.00031, valid loss 0.00178
+2026-04-15 01:12:31 Model performance:
+2026-04-15 01:12:31   metrics/test.rmse:           2.82
+2026-04-15 01:12:31   metrics/test.rmse_pcutoff:   2.52
+2026-04-15 01:12:31   metrics/test.mAP:           92.49
+2026-04-15 01:12:31   metrics/test.mAR:           93.00
+2026-04-15 01:12:56 Epoch 201/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:13:21 Epoch 202/1087 (lr=1e-05), train loss 0.00039
+2026-04-15 01:13:48 Epoch 203/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:14:13 Epoch 204/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:14:37 Epoch 205/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:15:02 Epoch 206/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:15:28 Epoch 207/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:15:51 Epoch 208/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:16:14 Epoch 209/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:16:38 Training for epoch 210 done, starting evaluation
+2026-04-15 01:16:38 Epoch 210/1087 (lr=1e-05), train loss 0.00035, valid loss 0.00177
+2026-04-15 01:16:38 Model performance:
+2026-04-15 01:16:38   metrics/test.rmse:           2.85
+2026-04-15 01:16:38   metrics/test.rmse_pcutoff:   2.25
+2026-04-15 01:16:38   metrics/test.mAP:           92.49
+2026-04-15 01:16:38   metrics/test.mAR:           93.00
+2026-04-15 01:17:02 Epoch 211/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:17:26 Epoch 212/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:17:49 Epoch 213/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:18:12 Epoch 214/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:18:36 Epoch 215/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:18:59 Epoch 216/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:19:22 Epoch 217/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:19:46 Epoch 218/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:20:10 Epoch 219/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:20:33 Training for epoch 220 done, starting evaluation
+2026-04-15 01:20:34 Epoch 220/1087 (lr=1e-05), train loss 0.00032, valid loss 0.00176
+2026-04-15 01:20:34 Model performance:
+2026-04-15 01:20:34   metrics/test.rmse:           2.82
+2026-04-15 01:20:34   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:20:34   metrics/test.mAP:           92.36
+2026-04-15 01:20:34   metrics/test.mAR:           93.00
+2026-04-15 01:20:57 Epoch 221/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:21:21 Epoch 222/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:21:45 Epoch 223/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:22:08 Epoch 224/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:22:32 Epoch 225/1087 (lr=1e-05), train loss 0.00036
+2026-04-15 01:22:59 Epoch 226/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:23:22 Epoch 227/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:23:48 Epoch 228/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:24:12 Epoch 229/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:24:35 Training for epoch 230 done, starting evaluation
+2026-04-15 01:24:36 Epoch 230/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00176
+2026-04-15 01:24:36 Model performance:
+2026-04-15 01:24:36   metrics/test.rmse:           2.86
+2026-04-15 01:24:36   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:24:36   metrics/test.mAP:           92.49
+2026-04-15 01:24:36   metrics/test.mAR:           93.00
+2026-04-15 01:24:59 Epoch 231/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:25:22 Epoch 232/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:25:50 Epoch 233/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:26:15 Epoch 234/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:26:38 Epoch 235/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:27:01 Epoch 236/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:27:24 Epoch 237/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:27:48 Epoch 238/1087 (lr=1e-05), train loss 0.00035
+2026-04-15 01:28:12 Epoch 239/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:28:35 Training for epoch 240 done, starting evaluation
+2026-04-15 01:28:36 Epoch 240/1087 (lr=1e-05), train loss 0.00030, valid loss 0.00174
+2026-04-15 01:28:36 Model performance:
+2026-04-15 01:28:36   metrics/test.rmse:           2.83
+2026-04-15 01:28:36   metrics/test.rmse_pcutoff:   2.04
+2026-04-15 01:28:36   metrics/test.mAP:           92.49
+2026-04-15 01:28:36   metrics/test.mAR:           93.00
+2026-04-15 01:29:00 Epoch 241/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:29:23 Epoch 242/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:29:47 Epoch 243/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:30:15 Epoch 244/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:30:38 Epoch 245/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:31:02 Epoch 246/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:31:25 Epoch 247/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:31:50 Epoch 248/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:32:15 Epoch 249/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:32:38 Training for epoch 250 done, starting evaluation
+2026-04-15 01:32:39 Epoch 250/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00174
+2026-04-15 01:32:39 Model performance:
+2026-04-15 01:32:39   metrics/test.rmse:           2.83
+2026-04-15 01:32:39   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:32:39   metrics/test.mAP:           92.49
+2026-04-15 01:32:39   metrics/test.mAR:           93.00
+2026-04-15 01:33:02 Epoch 251/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:33:26 Epoch 252/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:33:49 Epoch 253/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:34:13 Epoch 254/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:34:36 Epoch 255/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:35:00 Epoch 256/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:35:23 Epoch 257/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:35:46 Epoch 258/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:36:10 Epoch 259/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:36:35 Training for epoch 260 done, starting evaluation
+2026-04-15 01:36:35 Epoch 260/1087 (lr=1e-05), train loss 0.00027, valid loss 0.00175
+2026-04-15 01:36:35 Model performance:
+2026-04-15 01:36:35   metrics/test.rmse:           2.83
+2026-04-15 01:36:35   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:36:35   metrics/test.mAP:           92.49
+2026-04-15 01:36:35   metrics/test.mAR:           93.00
+2026-04-15 01:36:59 Epoch 261/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 01:37:23 Epoch 262/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:37:47 Epoch 263/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 01:38:11 Epoch 264/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:38:34 Epoch 265/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:38:59 Epoch 266/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:39:27 Epoch 267/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:39:50 Epoch 268/1087 (lr=1e-05), train loss 0.00037
+2026-04-15 01:40:15 Epoch 269/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 01:40:38 Training for epoch 270 done, starting evaluation
+2026-04-15 01:40:38 Epoch 270/1087 (lr=1e-05), train loss 0.00032, valid loss 0.00174
+2026-04-15 01:40:38 Model performance:
+2026-04-15 01:40:38   metrics/test.rmse:           2.83
+2026-04-15 01:40:38   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 01:40:38   metrics/test.mAP:           92.49
+2026-04-15 01:40:38   metrics/test.mAR:           93.00
+2026-04-15 01:41:01 Epoch 271/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:41:24 Epoch 272/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:41:47 Epoch 273/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:42:10 Epoch 274/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:42:35 Epoch 275/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:43:02 Epoch 276/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:43:27 Epoch 277/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:43:50 Epoch 278/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:44:16 Epoch 279/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:44:42 Training for epoch 280 done, starting evaluation
+2026-04-15 01:44:42 Epoch 280/1087 (lr=1e-05), train loss 0.00031, valid loss 0.00175
+2026-04-15 01:44:42 Model performance:
+2026-04-15 01:44:42   metrics/test.rmse:           2.84
+2026-04-15 01:44:42   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 01:44:42   metrics/test.mAP:           92.49
+2026-04-15 01:44:42   metrics/test.mAR:           93.00
+2026-04-15 01:45:07 Epoch 281/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:45:31 Epoch 282/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:45:54 Epoch 283/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:46:17 Epoch 284/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:46:41 Epoch 285/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:47:04 Epoch 286/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:47:27 Epoch 287/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:47:50 Epoch 288/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:48:15 Epoch 289/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:48:40 Training for epoch 290 done, starting evaluation
+2026-04-15 01:48:40 Epoch 290/1087 (lr=1e-05), train loss 0.00033, valid loss 0.00173
+2026-04-15 01:48:40 Model performance:
+2026-04-15 01:48:40   metrics/test.rmse:           2.82
+2026-04-15 01:48:40   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:48:40   metrics/test.mAP:           92.49
+2026-04-15 01:48:40   metrics/test.mAR:           93.00
+2026-04-15 01:49:03 Epoch 291/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 01:49:27 Epoch 292/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:49:50 Epoch 293/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:50:13 Epoch 294/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 01:50:37 Epoch 295/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 01:51:00 Epoch 296/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:51:23 Epoch 297/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:51:47 Epoch 298/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 01:52:10 Epoch 299/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:52:33 Training for epoch 300 done, starting evaluation
+2026-04-15 01:52:33 Epoch 300/1087 (lr=1e-05), train loss 0.00035, valid loss 0.00173
+2026-04-15 01:52:33 Model performance:
+2026-04-15 01:52:33   metrics/test.rmse:           2.82
+2026-04-15 01:52:33   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 01:52:33   metrics/test.mAP:           92.49
+2026-04-15 01:52:33   metrics/test.mAR:           93.00
+2026-04-15 01:52:57 Epoch 301/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:53:20 Epoch 302/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:53:46 Epoch 303/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:54:11 Epoch 304/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:54:34 Epoch 305/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:54:58 Epoch 306/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:55:21 Epoch 307/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 01:55:44 Epoch 308/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 01:56:08 Epoch 309/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 01:56:32 Training for epoch 310 done, starting evaluation
+2026-04-15 01:56:32 Epoch 310/1087 (lr=1e-05), train loss 0.00034, valid loss 0.00174
+2026-04-15 01:56:32 Model performance:
+2026-04-15 01:56:32   metrics/test.rmse:           2.83
+2026-04-15 01:56:32   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 01:56:32   metrics/test.mAP:           92.49
+2026-04-15 01:56:32   metrics/test.mAR:           93.00
+2026-04-15 01:59:26 Epoch 311/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:02:05 Epoch 312/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:02:35 Epoch 313/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:03:05 Epoch 314/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 02:03:35 Epoch 315/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:04:04 Epoch 316/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:04:34 Epoch 317/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:05:04 Epoch 318/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:05:33 Epoch 319/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:06:03 Training for epoch 320 done, starting evaluation
+2026-04-15 02:06:03 Epoch 320/1087 (lr=1e-05), train loss 0.00032, valid loss 0.00175
+2026-04-15 02:06:03 Model performance:
+2026-04-15 02:06:03   metrics/test.rmse:           2.82
+2026-04-15 02:06:03   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 02:06:03   metrics/test.mAP:           92.49
+2026-04-15 02:06:03   metrics/test.mAR:           93.00
+2026-04-15 02:06:33 Epoch 321/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:07:02 Epoch 322/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:07:33 Epoch 323/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:08:04 Epoch 324/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:08:35 Epoch 325/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:09:06 Epoch 326/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:09:37 Epoch 327/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:10:08 Epoch 328/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:10:39 Epoch 329/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:11:10 Training for epoch 330 done, starting evaluation
+2026-04-15 02:11:10 Epoch 330/1087 (lr=1e-05), train loss 0.00027, valid loss 0.00174
+2026-04-15 02:11:10 Model performance:
+2026-04-15 02:11:10   metrics/test.rmse:           2.82
+2026-04-15 02:11:10   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 02:11:10   metrics/test.mAP:           92.49
+2026-04-15 02:11:10   metrics/test.mAR:           93.00
+2026-04-15 02:11:41 Epoch 331/1087 (lr=1e-05), train loss 0.00033
+2026-04-15 02:12:12 Epoch 332/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:12:42 Epoch 333/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:13:13 Epoch 334/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:13:44 Epoch 335/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:14:15 Epoch 336/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:14:45 Epoch 337/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:15:16 Epoch 338/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:15:47 Epoch 339/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:16:18 Training for epoch 340 done, starting evaluation
+2026-04-15 02:16:18 Epoch 340/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00173
+2026-04-15 02:16:18 Model performance:
+2026-04-15 02:16:18   metrics/test.rmse:           2.81
+2026-04-15 02:16:18   metrics/test.rmse_pcutoff:   2.04
+2026-04-15 02:16:18   metrics/test.mAP:           92.49
+2026-04-15 02:16:18   metrics/test.mAR:           93.00
+2026-04-15 02:16:49 Epoch 341/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:17:20 Epoch 342/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:17:51 Epoch 343/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:18:22 Epoch 344/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:18:53 Epoch 345/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:19:24 Epoch 346/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:19:55 Epoch 347/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 02:20:26 Epoch 348/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:20:57 Epoch 349/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 02:21:29 Training for epoch 350 done, starting evaluation
+2026-04-15 02:21:29 Epoch 350/1087 (lr=1e-05), train loss 0.00028, valid loss 0.00175
+2026-04-15 02:21:29 Model performance:
+2026-04-15 02:21:29   metrics/test.rmse:           2.83
+2026-04-15 02:21:29   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 02:21:29   metrics/test.mAP:           92.49
+2026-04-15 02:21:29   metrics/test.mAR:           93.00
+2026-04-15 02:22:01 Epoch 351/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:22:33 Epoch 352/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:23:05 Epoch 353/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:23:37 Epoch 354/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:24:08 Epoch 355/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:24:40 Epoch 356/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 02:25:11 Epoch 357/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:25:42 Epoch 358/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:26:14 Epoch 359/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:26:45 Training for epoch 360 done, starting evaluation
+2026-04-15 02:26:46 Epoch 360/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00173
+2026-04-15 02:26:46 Model performance:
+2026-04-15 02:26:46   metrics/test.rmse:           2.81
+2026-04-15 02:26:46   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 02:26:46   metrics/test.mAP:           92.49
+2026-04-15 02:26:46   metrics/test.mAR:           93.00
+2026-04-15 02:27:17 Epoch 361/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:27:49 Epoch 362/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:28:21 Epoch 363/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:28:52 Epoch 364/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:29:24 Epoch 365/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:29:55 Epoch 366/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:30:27 Epoch 367/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:30:53 Epoch 368/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:31:17 Epoch 369/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:31:40 Training for epoch 370 done, starting evaluation
+2026-04-15 02:31:40 Epoch 370/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00175
+2026-04-15 02:31:40 Model performance:
+2026-04-15 02:31:40   metrics/test.rmse:           2.84
+2026-04-15 02:31:40   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 02:31:40   metrics/test.mAP:           92.49
+2026-04-15 02:31:40   metrics/test.mAR:           93.00
+2026-04-15 02:32:03 Epoch 371/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:32:26 Epoch 372/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:32:49 Epoch 373/1087 (lr=1e-05), train loss 0.00034
+2026-04-15 02:33:12 Epoch 374/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:33:35 Epoch 375/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:33:58 Epoch 376/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:34:21 Epoch 377/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 02:34:44 Epoch 378/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:35:07 Epoch 379/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:35:30 Training for epoch 380 done, starting evaluation
+2026-04-15 02:35:30 Epoch 380/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00173
+2026-04-15 02:35:30 Model performance:
+2026-04-15 02:35:30   metrics/test.rmse:           2.81
+2026-04-15 02:35:30   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 02:35:30   metrics/test.mAP:           92.49
+2026-04-15 02:35:30   metrics/test.mAR:           93.00
+2026-04-15 02:35:53 Epoch 381/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:36:16 Epoch 382/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:36:40 Epoch 383/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:37:03 Epoch 384/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:37:26 Epoch 385/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:37:49 Epoch 386/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:38:13 Epoch 387/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:38:36 Epoch 388/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:38:59 Epoch 389/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:39:23 Training for epoch 390 done, starting evaluation
+2026-04-15 02:39:23 Epoch 390/1087 (lr=1e-05), train loss 0.00030, valid loss 0.00173
+2026-04-15 02:39:23 Model performance:
+2026-04-15 02:39:23   metrics/test.rmse:           2.82
+2026-04-15 02:39:23   metrics/test.rmse_pcutoff:   2.05
+2026-04-15 02:39:23   metrics/test.mAP:           92.49
+2026-04-15 02:39:23   metrics/test.mAR:           93.00
+2026-04-15 02:39:46 Epoch 391/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:40:09 Epoch 392/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:40:33 Epoch 393/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:40:56 Epoch 394/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:41:19 Epoch 395/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:41:42 Epoch 396/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:42:05 Epoch 397/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:42:29 Epoch 398/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 02:42:52 Epoch 399/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:43:15 Training for epoch 400 done, starting evaluation
+2026-04-15 02:43:16 Epoch 400/1087 (lr=1e-05), train loss 0.00028, valid loss 0.00173
+2026-04-15 02:43:16 Model performance:
+2026-04-15 02:43:16   metrics/test.rmse:           2.83
+2026-04-15 02:43:16   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 02:43:16   metrics/test.mAP:           92.49
+2026-04-15 02:43:16   metrics/test.mAR:           93.00
+2026-04-15 02:43:39 Epoch 401/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:44:02 Epoch 402/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:44:26 Epoch 403/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:44:49 Epoch 404/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:45:12 Epoch 405/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 02:45:35 Epoch 406/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:45:58 Epoch 407/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:46:22 Epoch 408/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:46:45 Epoch 409/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:47:08 Training for epoch 410 done, starting evaluation
+2026-04-15 02:47:08 Epoch 410/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00173
+2026-04-15 02:47:08 Model performance:
+2026-04-15 02:47:08   metrics/test.rmse:           2.85
+2026-04-15 02:47:08   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 02:47:08   metrics/test.mAP:           92.49
+2026-04-15 02:47:08   metrics/test.mAR:           93.00
+2026-04-15 02:47:32 Epoch 411/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:47:55 Epoch 412/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 02:48:18 Epoch 413/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:48:42 Epoch 414/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:49:05 Epoch 415/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:49:28 Epoch 416/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:49:51 Epoch 417/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:50:14 Epoch 418/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:50:37 Epoch 419/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:51:01 Training for epoch 420 done, starting evaluation
+2026-04-15 02:51:01 Epoch 420/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00174
+2026-04-15 02:51:01 Model performance:
+2026-04-15 02:51:01   metrics/test.rmse:           2.84
+2026-04-15 02:51:01   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 02:51:01   metrics/test.mAP:           92.49
+2026-04-15 02:51:01   metrics/test.mAR:           93.00
+2026-04-15 02:51:24 Epoch 421/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:51:47 Epoch 422/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:52:10 Epoch 423/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:52:34 Epoch 424/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:52:57 Epoch 425/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:53:20 Epoch 426/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 02:53:44 Epoch 427/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 02:54:07 Epoch 428/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:54:30 Epoch 429/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 02:54:53 Training for epoch 430 done, starting evaluation
+2026-04-15 02:54:53 Epoch 430/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00171
+2026-04-15 02:54:53 Model performance:
+2026-04-15 02:54:53   metrics/test.rmse:           2.83
+2026-04-15 02:54:53   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 02:54:53   metrics/test.mAP:           92.49
+2026-04-15 02:54:53   metrics/test.mAR:           93.00
+2026-04-15 02:55:17 Epoch 431/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:55:40 Epoch 432/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:56:03 Epoch 433/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 02:56:26 Epoch 434/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:56:49 Epoch 435/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:57:12 Epoch 436/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 02:57:35 Epoch 437/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:57:59 Epoch 438/1087 (lr=1e-05), train loss 0.00031
+2026-04-15 02:58:22 Epoch 439/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:58:45 Training for epoch 440 done, starting evaluation
+2026-04-15 02:58:45 Epoch 440/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00174
+2026-04-15 02:58:45 Model performance:
+2026-04-15 02:58:45   metrics/test.rmse:           2.85
+2026-04-15 02:58:45   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 02:58:45   metrics/test.mAP:           92.49
+2026-04-15 02:58:45   metrics/test.mAR:           93.00
+2026-04-15 02:59:10 Epoch 441/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 02:59:33 Epoch 442/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 02:59:56 Epoch 443/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:00:20 Epoch 444/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:00:43 Epoch 445/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:01:06 Epoch 446/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 03:01:29 Epoch 447/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 03:01:52 Epoch 448/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:02:15 Epoch 449/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:02:39 Training for epoch 450 done, starting evaluation
+2026-04-15 03:02:39 Epoch 450/1087 (lr=1e-05), train loss 0.00031, valid loss 0.00173
+2026-04-15 03:02:39 Model performance:
+2026-04-15 03:02:39   metrics/test.rmse:           2.84
+2026-04-15 03:02:39   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:02:39   metrics/test.mAP:           92.49
+2026-04-15 03:02:39   metrics/test.mAR:           93.00
+2026-04-15 03:03:02 Epoch 451/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:03:26 Epoch 452/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:03:49 Epoch 453/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:04:12 Epoch 454/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:04:36 Epoch 455/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:04:59 Epoch 456/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:05:22 Epoch 457/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:05:45 Epoch 458/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 03:06:09 Epoch 459/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:06:32 Training for epoch 460 done, starting evaluation
+2026-04-15 03:06:32 Epoch 460/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00173
+2026-04-15 03:06:32 Model performance:
+2026-04-15 03:06:32   metrics/test.rmse:           2.84
+2026-04-15 03:06:32   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:06:32   metrics/test.mAP:           92.49
+2026-04-15 03:06:32   metrics/test.mAR:           93.00
+2026-04-15 03:06:56 Epoch 461/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:07:19 Epoch 462/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:07:42 Epoch 463/1087 (lr=1e-05), train loss 0.00032
+2026-04-15 03:08:05 Epoch 464/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:08:28 Epoch 465/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:08:52 Epoch 466/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:09:15 Epoch 467/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:09:38 Epoch 468/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:10:02 Epoch 469/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:10:25 Training for epoch 470 done, starting evaluation
+2026-04-15 03:10:25 Epoch 470/1087 (lr=1e-05), train loss 0.00029, valid loss 0.00174
+2026-04-15 03:10:25 Model performance:
+2026-04-15 03:10:25   metrics/test.rmse:           2.85
+2026-04-15 03:10:25   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:10:25   metrics/test.mAP:           92.49
+2026-04-15 03:10:25   metrics/test.mAR:           93.00
+2026-04-15 03:10:48 Epoch 471/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:11:11 Epoch 472/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:11:35 Epoch 473/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:11:58 Epoch 474/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:12:21 Epoch 475/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:12:45 Epoch 476/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:13:08 Epoch 477/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:13:31 Epoch 478/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:13:54 Epoch 479/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:14:18 Training for epoch 480 done, starting evaluation
+2026-04-15 03:14:18 Epoch 480/1087 (lr=1e-05), train loss 0.00028, valid loss 0.00172
+2026-04-15 03:14:18 Model performance:
+2026-04-15 03:14:18   metrics/test.rmse:           2.84
+2026-04-15 03:14:18   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:14:18   metrics/test.mAP:           92.49
+2026-04-15 03:14:18   metrics/test.mAR:           93.00
+2026-04-15 03:14:41 Epoch 481/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:15:05 Epoch 482/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:15:28 Epoch 483/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:15:51 Epoch 484/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:16:14 Epoch 485/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:16:37 Epoch 486/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:17:01 Epoch 487/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:17:24 Epoch 488/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:17:47 Epoch 489/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:18:11 Training for epoch 490 done, starting evaluation
+2026-04-15 03:18:11 Epoch 490/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00174
+2026-04-15 03:18:11 Model performance:
+2026-04-15 03:18:11   metrics/test.rmse:           2.86
+2026-04-15 03:18:11   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:18:11   metrics/test.mAP:           92.49
+2026-04-15 03:18:11   metrics/test.mAR:           93.00
+2026-04-15 03:18:35 Epoch 491/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:18:58 Epoch 492/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 03:19:21 Epoch 493/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:19:44 Epoch 494/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:20:07 Epoch 495/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:20:31 Epoch 496/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:20:54 Epoch 497/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:21:17 Epoch 498/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:21:41 Epoch 499/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:22:04 Training for epoch 500 done, starting evaluation
+2026-04-15 03:22:04 Epoch 500/1087 (lr=1e-05), train loss 0.00027, valid loss 0.00171
+2026-04-15 03:22:04 Model performance:
+2026-04-15 03:22:04   metrics/test.rmse:           2.82
+2026-04-15 03:22:04   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 03:22:04   metrics/test.mAP:           92.49
+2026-04-15 03:22:04   metrics/test.mAR:           93.00
+2026-04-15 03:22:28 Epoch 501/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:22:51 Epoch 502/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:23:14 Epoch 503/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:23:38 Epoch 504/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:24:01 Epoch 505/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:24:25 Epoch 506/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:24:48 Epoch 507/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:25:11 Epoch 508/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:25:35 Epoch 509/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:25:58 Training for epoch 510 done, starting evaluation
+2026-04-15 03:25:59 Epoch 510/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00172
+2026-04-15 03:25:59 Model performance:
+2026-04-15 03:25:59   metrics/test.rmse:           2.83
+2026-04-15 03:25:59   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:25:59   metrics/test.mAP:           92.49
+2026-04-15 03:25:59   metrics/test.mAR:           93.00
+2026-04-15 03:26:22 Epoch 511/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:26:45 Epoch 512/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:27:09 Epoch 513/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:27:32 Epoch 514/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:27:56 Epoch 515/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:28:19 Epoch 516/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:28:43 Epoch 517/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:29:06 Epoch 518/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:29:29 Epoch 519/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:29:53 Training for epoch 520 done, starting evaluation
+2026-04-15 03:29:53 Epoch 520/1087 (lr=1e-05), train loss 0.00028, valid loss 0.00173
+2026-04-15 03:29:53 Model performance:
+2026-04-15 03:29:53   metrics/test.rmse:           2.84
+2026-04-15 03:29:53   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:29:53   metrics/test.mAP:           92.49
+2026-04-15 03:29:53   metrics/test.mAR:           93.00
+2026-04-15 03:30:16 Epoch 521/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:30:40 Epoch 522/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:31:03 Epoch 523/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:31:27 Epoch 524/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:31:50 Epoch 525/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:32:14 Epoch 526/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:32:37 Epoch 527/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:33:01 Epoch 528/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:33:24 Epoch 529/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:33:48 Training for epoch 530 done, starting evaluation
+2026-04-15 03:33:48 Epoch 530/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00172
+2026-04-15 03:33:48 Model performance:
+2026-04-15 03:33:48   metrics/test.rmse:           2.83
+2026-04-15 03:33:48   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:33:48   metrics/test.mAP:           92.49
+2026-04-15 03:33:48   metrics/test.mAR:           93.00
+2026-04-15 03:34:12 Epoch 531/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:34:35 Epoch 532/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:34:59 Epoch 533/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:35:22 Epoch 534/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:35:45 Epoch 535/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:36:09 Epoch 536/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:36:32 Epoch 537/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:36:56 Epoch 538/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:37:19 Epoch 539/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:37:43 Training for epoch 540 done, starting evaluation
+2026-04-15 03:37:43 Epoch 540/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00170
+2026-04-15 03:37:43 Model performance:
+2026-04-15 03:37:43   metrics/test.rmse:           2.80
+2026-04-15 03:37:43   metrics/test.rmse_pcutoff:   2.03
+2026-04-15 03:37:43   metrics/test.mAP:           92.49
+2026-04-15 03:37:43   metrics/test.mAR:           93.00
+2026-04-15 03:38:07 Epoch 541/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:38:31 Epoch 542/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:38:55 Epoch 543/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:39:19 Epoch 544/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:39:43 Epoch 545/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:40:07 Epoch 546/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:40:31 Epoch 547/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:40:55 Epoch 548/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:41:18 Epoch 549/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:41:42 Training for epoch 550 done, starting evaluation
+2026-04-15 03:41:43 Epoch 550/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00172
+2026-04-15 03:41:43 Model performance:
+2026-04-15 03:41:43   metrics/test.rmse:           2.83
+2026-04-15 03:41:43   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:41:43   metrics/test.mAP:           92.49
+2026-04-15 03:41:43   metrics/test.mAR:           93.00
+2026-04-15 03:42:07 Epoch 551/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:42:31 Epoch 552/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:42:55 Epoch 553/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:43:19 Epoch 554/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:43:43 Epoch 555/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:44:07 Epoch 556/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:44:31 Epoch 557/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:44:55 Epoch 558/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:45:19 Epoch 559/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:45:43 Training for epoch 560 done, starting evaluation
+2026-04-15 03:45:43 Epoch 560/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00171
+2026-04-15 03:45:43 Model performance:
+2026-04-15 03:45:43   metrics/test.rmse:           2.83
+2026-04-15 03:45:43   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 03:45:43   metrics/test.mAP:           92.49
+2026-04-15 03:45:43   metrics/test.mAR:           93.00
+2026-04-15 03:46:07 Epoch 561/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:46:31 Epoch 562/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:46:55 Epoch 563/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:47:19 Epoch 564/1087 (lr=1e-05), train loss 0.00030
+2026-04-15 03:47:43 Epoch 565/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:48:07 Epoch 566/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:48:31 Epoch 567/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:48:55 Epoch 568/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:49:19 Epoch 569/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:49:42 Training for epoch 570 done, starting evaluation
+2026-04-15 03:49:42 Epoch 570/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00170
+2026-04-15 03:49:42 Model performance:
+2026-04-15 03:49:42   metrics/test.rmse:           2.81
+2026-04-15 03:49:42   metrics/test.rmse_pcutoff:   2.06
+2026-04-15 03:49:42   metrics/test.mAP:           92.49
+2026-04-15 03:49:42   metrics/test.mAR:           93.00
+2026-04-15 03:50:06 Epoch 571/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:50:29 Epoch 572/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:50:52 Epoch 573/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:51:16 Epoch 574/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:51:39 Epoch 575/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:52:03 Epoch 576/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:52:26 Epoch 577/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:52:50 Epoch 578/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:53:13 Epoch 579/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:53:37 Training for epoch 580 done, starting evaluation
+2026-04-15 03:53:37 Epoch 580/1087 (lr=1e-05), train loss 0.00020, valid loss 0.00172
+2026-04-15 03:53:37 Model performance:
+2026-04-15 03:53:37   metrics/test.rmse:           2.84
+2026-04-15 03:53:37   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:53:37   metrics/test.mAP:           92.49
+2026-04-15 03:53:37   metrics/test.mAR:           93.00
+2026-04-15 03:54:01 Epoch 581/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:54:24 Epoch 582/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:54:48 Epoch 583/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:55:11 Epoch 584/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:55:35 Epoch 585/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 03:55:58 Epoch 586/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 03:56:22 Epoch 587/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 03:56:46 Epoch 588/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 03:57:10 Epoch 589/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:57:34 Training for epoch 590 done, starting evaluation
+2026-04-15 03:57:35 Epoch 590/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00172
+2026-04-15 03:57:35 Model performance:
+2026-04-15 03:57:35   metrics/test.rmse:           2.82
+2026-04-15 03:57:35   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 03:57:35   metrics/test.mAP:           92.61
+2026-04-15 03:57:35   metrics/test.mAR:           93.00
+2026-04-15 03:57:59 Epoch 591/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:58:23 Epoch 592/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 03:58:47 Epoch 593/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 03:59:11 Epoch 594/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 03:59:35 Epoch 595/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 03:59:59 Epoch 596/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 04:00:23 Epoch 597/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:00:47 Epoch 598/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:01:11 Epoch 599/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:01:34 Training for epoch 600 done, starting evaluation
+2026-04-15 04:01:35 Epoch 600/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00173
+2026-04-15 04:01:35 Model performance:
+2026-04-15 04:01:35   metrics/test.rmse:           2.84
+2026-04-15 04:01:35   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 04:01:35   metrics/test.mAP:           92.49
+2026-04-15 04:01:35   metrics/test.mAR:           93.00
+2026-04-15 04:01:59 Epoch 601/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:02:23 Epoch 602/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:02:47 Epoch 603/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:03:10 Epoch 604/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:03:34 Epoch 605/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:03:58 Epoch 606/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 04:04:22 Epoch 607/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:04:46 Epoch 608/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:05:10 Epoch 609/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:05:33 Training for epoch 610 done, starting evaluation
+2026-04-15 04:05:34 Epoch 610/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00171
+2026-04-15 04:05:34 Model performance:
+2026-04-15 04:05:34   metrics/test.rmse:           2.83
+2026-04-15 04:05:34   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 04:05:34   metrics/test.mAP:           92.61
+2026-04-15 04:05:34   metrics/test.mAR:           93.00
+2026-04-15 04:05:57 Epoch 611/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:06:21 Epoch 612/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:06:45 Epoch 613/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:07:09 Epoch 614/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:07:33 Epoch 615/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:07:57 Epoch 616/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:08:20 Epoch 617/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:08:44 Epoch 618/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:09:08 Epoch 619/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:09:32 Training for epoch 620 done, starting evaluation
+2026-04-15 04:09:32 Epoch 620/1087 (lr=1e-05), train loss 0.00027, valid loss 0.00172
+2026-04-15 04:09:32 Model performance:
+2026-04-15 04:09:32   metrics/test.rmse:           2.84
+2026-04-15 04:09:32   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 04:09:32   metrics/test.mAP:           92.61
+2026-04-15 04:09:32   metrics/test.mAR:           93.00
+2026-04-15 04:09:56 Epoch 621/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:10:20 Epoch 622/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:10:44 Epoch 623/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:11:07 Epoch 624/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:11:31 Epoch 625/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:11:55 Epoch 626/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:12:19 Epoch 627/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:12:43 Epoch 628/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:13:07 Epoch 629/1087 (lr=1e-05), train loss 0.00029
+2026-04-15 04:13:30 Training for epoch 630 done, starting evaluation
+2026-04-15 04:13:31 Epoch 630/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00171
+2026-04-15 04:13:31 Model performance:
+2026-04-15 04:13:31   metrics/test.rmse:           2.83
+2026-04-15 04:13:31   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 04:13:31   metrics/test.mAP:           92.61
+2026-04-15 04:13:31   metrics/test.mAR:           93.00
+2026-04-15 04:13:55 Epoch 631/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:14:18 Epoch 632/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 04:14:42 Epoch 633/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:15:06 Epoch 634/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:15:30 Epoch 635/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:15:53 Epoch 636/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 04:16:17 Epoch 637/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:16:41 Epoch 638/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:17:05 Epoch 639/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:17:29 Training for epoch 640 done, starting evaluation
+2026-04-15 04:17:29 Epoch 640/1087 (lr=1e-05), train loss 0.00022, valid loss 0.00169
+2026-04-15 04:17:29 Model performance:
+2026-04-15 04:17:29   metrics/test.rmse:           2.81
+2026-04-15 04:17:29   metrics/test.rmse_pcutoff:   2.13
+2026-04-15 04:17:29   metrics/test.mAP:           92.49
+2026-04-15 04:17:29   metrics/test.mAR:           93.00
+2026-04-15 04:17:53 Epoch 641/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:18:17 Epoch 642/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:18:41 Epoch 643/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:19:05 Epoch 644/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 04:19:28 Epoch 645/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:19:52 Epoch 646/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:20:16 Epoch 647/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 04:20:39 Epoch 648/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:21:03 Epoch 649/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:21:27 Training for epoch 650 done, starting evaluation
+2026-04-15 04:21:28 Epoch 650/1087 (lr=1e-05), train loss 0.00022, valid loss 0.00171
+2026-04-15 04:21:28 Model performance:
+2026-04-15 04:21:28   metrics/test.rmse:           2.82
+2026-04-15 04:21:28   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 04:21:28   metrics/test.mAP:           92.49
+2026-04-15 04:21:28   metrics/test.mAR:           93.00
+2026-04-15 04:21:52 Epoch 651/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:22:16 Epoch 652/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:22:40 Epoch 653/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:23:04 Epoch 654/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:23:28 Epoch 655/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:23:52 Epoch 656/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:24:16 Epoch 657/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:24:40 Epoch 658/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:25:04 Epoch 659/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:25:28 Training for epoch 660 done, starting evaluation
+2026-04-15 04:25:28 Epoch 660/1087 (lr=1e-05), train loss 0.00028, valid loss 0.00171
+2026-04-15 04:25:28 Model performance:
+2026-04-15 04:25:28   metrics/test.rmse:           2.86
+2026-04-15 04:25:28   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 04:25:28   metrics/test.mAP:           92.49
+2026-04-15 04:25:28   metrics/test.mAR:           93.00
+2026-04-15 04:25:52 Epoch 661/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:26:16 Epoch 662/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:26:40 Epoch 663/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:27:04 Epoch 664/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:27:28 Epoch 665/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:27:52 Epoch 666/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:28:16 Epoch 667/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:28:40 Epoch 668/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:29:04 Epoch 669/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:29:28 Training for epoch 670 done, starting evaluation
+2026-04-15 04:29:28 Epoch 670/1087 (lr=1e-05), train loss 0.00025, valid loss 0.00170
+2026-04-15 04:29:28 Model performance:
+2026-04-15 04:29:28   metrics/test.rmse:           2.83
+2026-04-15 04:29:28   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 04:29:28   metrics/test.mAP:           92.49
+2026-04-15 04:29:28   metrics/test.mAR:           93.00
+2026-04-15 04:29:52 Epoch 671/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:30:16 Epoch 672/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:30:40 Epoch 673/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 04:31:03 Epoch 674/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:31:27 Epoch 675/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:31:50 Epoch 676/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:32:14 Epoch 677/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:32:37 Epoch 678/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:33:01 Epoch 679/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:33:24 Training for epoch 680 done, starting evaluation
+2026-04-15 04:33:25 Epoch 680/1087 (lr=1e-05), train loss 0.00022, valid loss 0.00171
+2026-04-15 04:33:25 Model performance:
+2026-04-15 04:33:25   metrics/test.rmse:           2.86
+2026-04-15 04:33:25   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 04:33:25   metrics/test.mAP:           92.49
+2026-04-15 04:33:25   metrics/test.mAR:           93.00
+2026-04-15 04:33:48 Epoch 681/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:34:11 Epoch 682/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:34:35 Epoch 683/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:34:58 Epoch 684/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:35:21 Epoch 685/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:35:45 Epoch 686/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:36:08 Epoch 687/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:36:32 Epoch 688/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:36:55 Epoch 689/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:37:18 Training for epoch 690 done, starting evaluation
+2026-04-15 04:37:19 Epoch 690/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00172
+2026-04-15 04:37:19 Model performance:
+2026-04-15 04:37:19   metrics/test.rmse:           2.84
+2026-04-15 04:37:19   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 04:37:19   metrics/test.mAP:           92.49
+2026-04-15 04:37:19   metrics/test.mAR:           93.00
+2026-04-15 04:37:42 Epoch 691/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:38:05 Epoch 692/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:38:29 Epoch 693/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:38:52 Epoch 694/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:39:16 Epoch 695/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:39:39 Epoch 696/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:40:02 Epoch 697/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:40:26 Epoch 698/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:40:49 Epoch 699/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:41:13 Training for epoch 700 done, starting evaluation
+2026-04-15 04:41:13 Epoch 700/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00173
+2026-04-15 04:41:13 Model performance:
+2026-04-15 04:41:13   metrics/test.rmse:           2.87
+2026-04-15 04:41:13   metrics/test.rmse_pcutoff:   2.14
+2026-04-15 04:41:13   metrics/test.mAP:           92.49
+2026-04-15 04:41:13   metrics/test.mAR:           93.00
+2026-04-15 04:41:37 Epoch 701/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:42:00 Epoch 702/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:42:24 Epoch 703/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:42:47 Epoch 704/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:43:10 Epoch 705/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 04:43:34 Epoch 706/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:43:57 Epoch 707/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:44:20 Epoch 708/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:44:44 Epoch 709/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:45:07 Training for epoch 710 done, starting evaluation
+2026-04-15 04:45:08 Epoch 710/1087 (lr=1e-05), train loss 0.00022, valid loss 0.00171
+2026-04-15 04:45:08 Model performance:
+2026-04-15 04:45:08   metrics/test.rmse:           2.84
+2026-04-15 04:45:08   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 04:45:08   metrics/test.mAP:           92.49
+2026-04-15 04:45:08   metrics/test.mAR:           93.00
+2026-04-15 04:45:31 Epoch 711/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:45:55 Epoch 712/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:46:18 Epoch 713/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:46:41 Epoch 714/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:47:05 Epoch 715/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:47:28 Epoch 716/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:47:51 Epoch 717/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 04:48:15 Epoch 718/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:48:38 Epoch 719/1087 (lr=1e-05), train loss 0.00027
+2026-04-15 04:49:02 Training for epoch 720 done, starting evaluation
+2026-04-15 04:49:02 Epoch 720/1087 (lr=1e-05), train loss 0.00026, valid loss 0.00173
+2026-04-15 04:49:02 Model performance:
+2026-04-15 04:49:02   metrics/test.rmse:           2.86
+2026-04-15 04:49:02   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 04:49:02   metrics/test.mAP:           92.61
+2026-04-15 04:49:02   metrics/test.mAR:           93.00
+2026-04-15 04:49:25 Epoch 721/1087 (lr=1e-05), train loss 0.00028
+2026-04-15 04:49:49 Epoch 722/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:50:12 Epoch 723/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:50:35 Epoch 724/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:50:59 Epoch 725/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:51:22 Epoch 726/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:51:46 Epoch 727/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:52:09 Epoch 728/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:52:33 Epoch 729/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:52:56 Training for epoch 730 done, starting evaluation
+2026-04-15 04:52:57 Epoch 730/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00171
+2026-04-15 04:52:57 Model performance:
+2026-04-15 04:52:57   metrics/test.rmse:           2.86
+2026-04-15 04:52:57   metrics/test.rmse_pcutoff:   2.11
+2026-04-15 04:52:57   metrics/test.mAP:           92.61
+2026-04-15 04:52:57   metrics/test.mAR:           93.00
+2026-04-15 04:53:20 Epoch 731/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:53:43 Epoch 732/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:54:07 Epoch 733/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:54:30 Epoch 734/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:54:53 Epoch 735/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:55:16 Epoch 736/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 04:55:39 Epoch 737/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:56:03 Epoch 738/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 04:56:26 Epoch 739/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:56:49 Training for epoch 740 done, starting evaluation
+2026-04-15 04:56:50 Epoch 740/1087 (lr=1e-05), train loss 0.00020, valid loss 0.00172
+2026-04-15 04:56:50 Model performance:
+2026-04-15 04:56:50   metrics/test.rmse:           2.83
+2026-04-15 04:56:50   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 04:56:50   metrics/test.mAP:           92.61
+2026-04-15 04:56:50   metrics/test.mAR:           93.00
+2026-04-15 04:57:14 Epoch 741/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:57:37 Epoch 742/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 04:58:01 Epoch 743/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 04:58:25 Epoch 744/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 04:58:49 Epoch 745/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 04:59:13 Epoch 746/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 04:59:36 Epoch 747/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:00:00 Epoch 748/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:00:24 Epoch 749/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:00:48 Training for epoch 750 done, starting evaluation
+2026-04-15 05:00:48 Epoch 750/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00173
+2026-04-15 05:00:48 Model performance:
+2026-04-15 05:00:48   metrics/test.rmse:           2.88
+2026-04-15 05:00:48   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 05:00:48   metrics/test.mAP:           92.49
+2026-04-15 05:00:48   metrics/test.mAR:           93.00
+2026-04-15 05:01:12 Epoch 751/1087 (lr=1e-05), train loss 0.00025
+2026-04-15 05:01:36 Epoch 752/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:02:00 Epoch 753/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:02:23 Epoch 754/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 05:02:47 Epoch 755/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:03:11 Epoch 756/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:03:35 Epoch 757/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:03:59 Epoch 758/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:04:22 Epoch 759/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:04:46 Training for epoch 760 done, starting evaluation
+2026-04-15 05:04:46 Epoch 760/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00172
+2026-04-15 05:04:46 Model performance:
+2026-04-15 05:04:46   metrics/test.rmse:           2.87
+2026-04-15 05:04:46   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 05:04:46   metrics/test.mAP:           92.61
+2026-04-15 05:04:46   metrics/test.mAR:           93.00
+2026-04-15 05:05:10 Epoch 761/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:05:33 Epoch 762/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:05:56 Epoch 763/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:06:19 Epoch 764/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:06:43 Epoch 765/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:07:06 Epoch 766/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:07:30 Epoch 767/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:07:53 Epoch 768/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:08:16 Epoch 769/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:08:39 Training for epoch 770 done, starting evaluation
+2026-04-15 05:08:40 Epoch 770/1087 (lr=1e-05), train loss 0.00022, valid loss 0.00172
+2026-04-15 05:08:40 Model performance:
+2026-04-15 05:08:40   metrics/test.rmse:           2.87
+2026-04-15 05:08:40   metrics/test.rmse_pcutoff:   2.14
+2026-04-15 05:08:40   metrics/test.mAP:           92.61
+2026-04-15 05:08:40   metrics/test.mAR:           93.00
+2026-04-15 05:09:03 Epoch 771/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:09:26 Epoch 772/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:09:49 Epoch 773/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:10:12 Epoch 774/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:10:36 Epoch 775/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:10:59 Epoch 776/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:11:22 Epoch 777/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:11:45 Epoch 778/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:12:08 Epoch 779/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:12:31 Training for epoch 780 done, starting evaluation
+2026-04-15 05:12:32 Epoch 780/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00173
+2026-04-15 05:12:32 Model performance:
+2026-04-15 05:12:32   metrics/test.rmse:           2.87
+2026-04-15 05:12:32   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 05:12:32   metrics/test.mAP:           92.49
+2026-04-15 05:12:32   metrics/test.mAR:           93.00
+2026-04-15 05:12:55 Epoch 781/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:13:18 Epoch 782/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:13:42 Epoch 783/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:14:06 Epoch 784/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:14:30 Epoch 785/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 05:14:54 Epoch 786/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:15:17 Epoch 787/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:15:41 Epoch 788/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:16:05 Epoch 789/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:16:29 Training for epoch 790 done, starting evaluation
+2026-04-15 05:16:29 Epoch 790/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00171
+2026-04-15 05:16:29 Model performance:
+2026-04-15 05:16:29   metrics/test.rmse:           2.84
+2026-04-15 05:16:29   metrics/test.rmse_pcutoff:   2.11
+2026-04-15 05:16:29   metrics/test.mAP:           92.49
+2026-04-15 05:16:29   metrics/test.mAR:           93.00
+2026-04-15 05:16:53 Epoch 791/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:17:16 Epoch 792/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:17:40 Epoch 793/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:18:04 Epoch 794/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:18:28 Epoch 795/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:18:52 Epoch 796/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:19:16 Epoch 797/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:19:39 Epoch 798/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:20:03 Epoch 799/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:20:27 Training for epoch 800 done, starting evaluation
+2026-04-15 05:20:27 Epoch 800/1087 (lr=1e-05), train loss 0.00018, valid loss 0.00173
+2026-04-15 05:20:27 Model performance:
+2026-04-15 05:20:27   metrics/test.rmse:           2.87
+2026-04-15 05:20:27   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 05:20:27   metrics/test.mAP:           92.49
+2026-04-15 05:20:27   metrics/test.mAR:           93.00
+2026-04-15 05:20:51 Epoch 801/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:21:15 Epoch 802/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:21:39 Epoch 803/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:22:03 Epoch 804/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:22:26 Epoch 805/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:22:50 Epoch 806/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:23:13 Epoch 807/1087 (lr=1e-05), train loss 0.00026
+2026-04-15 05:23:37 Epoch 808/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:24:00 Epoch 809/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:24:23 Training for epoch 810 done, starting evaluation
+2026-04-15 05:24:23 Epoch 810/1087 (lr=1e-05), train loss 0.00020, valid loss 0.00171
+2026-04-15 05:24:23 Model performance:
+2026-04-15 05:24:23   metrics/test.rmse:           2.85
+2026-04-15 05:24:23   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 05:24:23   metrics/test.mAP:           92.49
+2026-04-15 05:24:23   metrics/test.mAR:           93.00
+2026-04-15 05:24:46 Epoch 811/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:25:09 Epoch 812/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:25:32 Epoch 813/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:25:55 Epoch 814/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:26:19 Epoch 815/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:26:42 Epoch 816/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:27:05 Epoch 817/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:27:28 Epoch 818/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:27:51 Epoch 819/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:28:14 Training for epoch 820 done, starting evaluation
+2026-04-15 05:28:15 Epoch 820/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00172
+2026-04-15 05:28:15 Model performance:
+2026-04-15 05:28:15   metrics/test.rmse:           2.87
+2026-04-15 05:28:15   metrics/test.rmse_pcutoff:   2.08
+2026-04-15 05:28:15   metrics/test.mAP:           92.61
+2026-04-15 05:28:15   metrics/test.mAR:           93.00
+2026-04-15 05:28:38 Epoch 821/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:29:01 Epoch 822/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:29:24 Epoch 823/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:29:47 Epoch 824/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 05:30:11 Epoch 825/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:30:34 Epoch 826/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:30:58 Epoch 827/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:31:22 Epoch 828/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:31:46 Epoch 829/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:32:09 Training for epoch 830 done, starting evaluation
+2026-04-15 05:32:10 Epoch 830/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00170
+2026-04-15 05:32:10 Model performance:
+2026-04-15 05:32:10   metrics/test.rmse:           2.83
+2026-04-15 05:32:10   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 05:32:10   metrics/test.mAP:           92.49
+2026-04-15 05:32:10   metrics/test.mAR:           93.00
+2026-04-15 05:32:34 Epoch 831/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:32:58 Epoch 832/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:33:22 Epoch 833/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:33:46 Epoch 834/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:34:11 Epoch 835/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:34:34 Epoch 836/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:34:58 Epoch 837/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:35:22 Epoch 838/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:35:46 Epoch 839/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:36:09 Training for epoch 840 done, starting evaluation
+2026-04-15 05:36:10 Epoch 840/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00171
+2026-04-15 05:36:10 Model performance:
+2026-04-15 05:36:10   metrics/test.rmse:           2.85
+2026-04-15 05:36:10   metrics/test.rmse_pcutoff:   2.11
+2026-04-15 05:36:10   metrics/test.mAP:           92.61
+2026-04-15 05:36:10   metrics/test.mAR:           93.00
+2026-04-15 05:36:34 Epoch 841/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:36:57 Epoch 842/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:37:21 Epoch 843/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:37:45 Epoch 844/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:38:08 Epoch 845/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 05:38:32 Epoch 846/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:38:56 Epoch 847/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:39:20 Epoch 848/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:39:44 Epoch 849/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:40:08 Training for epoch 850 done, starting evaluation
+2026-04-15 05:40:08 Epoch 850/1087 (lr=1e-05), train loss 0.00023, valid loss 0.00172
+2026-04-15 05:40:08 Model performance:
+2026-04-15 05:40:08   metrics/test.rmse:           2.84
+2026-04-15 05:40:08   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 05:40:08   metrics/test.mAP:           92.49
+2026-04-15 05:40:08   metrics/test.mAR:           93.00
+2026-04-15 05:40:32 Epoch 851/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:40:55 Epoch 852/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:41:19 Epoch 853/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:41:42 Epoch 854/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:42:06 Epoch 855/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:42:29 Epoch 856/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:42:52 Epoch 857/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:43:15 Epoch 858/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:43:39 Epoch 859/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:44:02 Training for epoch 860 done, starting evaluation
+2026-04-15 05:44:02 Epoch 860/1087 (lr=1e-05), train loss 0.00020, valid loss 0.00173
+2026-04-15 05:44:02 Model performance:
+2026-04-15 05:44:02   metrics/test.rmse:           2.86
+2026-04-15 05:44:02   metrics/test.rmse_pcutoff:   2.13
+2026-04-15 05:44:02   metrics/test.mAP:           92.61
+2026-04-15 05:44:02   metrics/test.mAR:           93.00
+2026-04-15 05:44:26 Epoch 861/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:44:49 Epoch 862/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:45:12 Epoch 863/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:45:35 Epoch 864/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:45:58 Epoch 865/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:46:21 Epoch 866/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:46:45 Epoch 867/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:47:08 Epoch 868/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:47:31 Epoch 869/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:47:54 Training for epoch 870 done, starting evaluation
+2026-04-15 05:47:55 Epoch 870/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00172
+2026-04-15 05:47:55 Model performance:
+2026-04-15 05:47:55   metrics/test.rmse:           2.86
+2026-04-15 05:47:55   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 05:47:55   metrics/test.mAP:           92.61
+2026-04-15 05:47:55   metrics/test.mAR:           93.00
+2026-04-15 05:48:19 Epoch 871/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:48:43 Epoch 872/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:49:06 Epoch 873/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:49:30 Epoch 874/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:49:54 Epoch 875/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 05:50:18 Epoch 876/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:50:41 Epoch 877/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 05:51:05 Epoch 878/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:51:29 Epoch 879/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:51:53 Training for epoch 880 done, starting evaluation
+2026-04-15 05:51:53 Epoch 880/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00169
+2026-04-15 05:51:53 Model performance:
+2026-04-15 05:51:53   metrics/test.rmse:           2.66
+2026-04-15 05:51:53   metrics/test.rmse_pcutoff:   2.07
+2026-04-15 05:51:53   metrics/test.mAP:           93.63
+2026-04-15 05:51:53   metrics/test.mAR:           94.00
+2026-04-15 05:52:17 Epoch 881/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:52:41 Epoch 882/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 05:53:04 Epoch 883/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:53:28 Epoch 884/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:53:52 Epoch 885/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:54:16 Epoch 886/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:54:40 Epoch 887/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:55:04 Epoch 888/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 05:55:27 Epoch 889/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 05:55:51 Training for epoch 890 done, starting evaluation
+2026-04-15 05:55:52 Epoch 890/1087 (lr=1e-05), train loss 0.00018, valid loss 0.00170
+2026-04-15 05:55:52 Model performance:
+2026-04-15 05:55:52   metrics/test.rmse:           2.66
+2026-04-15 05:55:52   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 05:55:52   metrics/test.mAP:           94.72
+2026-04-15 05:55:52   metrics/test.mAR:           95.00
+2026-04-15 05:56:15 Epoch 891/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 05:56:39 Epoch 892/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 05:57:03 Epoch 893/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:57:27 Epoch 894/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:57:50 Epoch 895/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:58:14 Epoch 896/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:58:38 Epoch 897/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:59:01 Epoch 898/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 05:59:24 Epoch 899/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 05:59:48 Training for epoch 900 done, starting evaluation
+2026-04-15 05:59:49 Epoch 900/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00171
+2026-04-15 05:59:49 Model performance:
+2026-04-15 05:59:49   metrics/test.rmse:           2.67
+2026-04-15 05:59:49   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 05:59:49   metrics/test.mAP:           93.50
+2026-04-15 05:59:49   metrics/test.mAR:           94.00
+2026-04-15 06:00:13 Epoch 901/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:00:36 Epoch 902/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 06:01:00 Epoch 903/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:01:24 Epoch 904/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:01:48 Epoch 905/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:02:11 Epoch 906/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 06:02:35 Epoch 907/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:02:59 Epoch 908/1087 (lr=1e-05), train loss 0.00024
+2026-04-15 06:03:23 Epoch 909/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:03:47 Training for epoch 910 done, starting evaluation
+2026-04-15 06:03:47 Epoch 910/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00169
+2026-04-15 06:03:47 Model performance:
+2026-04-15 06:03:47   metrics/test.rmse:           2.63
+2026-04-15 06:03:47   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 06:03:47   metrics/test.mAP:           93.50
+2026-04-15 06:03:47   metrics/test.mAR:           94.00
+2026-04-15 06:04:11 Epoch 911/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:04:35 Epoch 912/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:04:59 Epoch 913/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:05:22 Epoch 914/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:05:46 Epoch 915/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:06:10 Epoch 916/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:06:33 Epoch 917/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:06:56 Epoch 918/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:07:19 Epoch 919/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:07:43 Training for epoch 920 done, starting evaluation
+2026-04-15 06:07:44 Epoch 920/1087 (lr=1e-05), train loss 0.00018, valid loss 0.00171
+2026-04-15 06:07:44 Model performance:
+2026-04-15 06:07:44   metrics/test.rmse:           2.66
+2026-04-15 06:07:44   metrics/test.rmse_pcutoff:   2.12
+2026-04-15 06:07:44   metrics/test.mAP:           93.63
+2026-04-15 06:07:44   metrics/test.mAR:           94.00
+2026-04-15 06:08:08 Epoch 921/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:08:32 Epoch 922/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 06:08:55 Epoch 923/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:09:19 Epoch 924/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:09:42 Epoch 925/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:10:06 Epoch 926/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:10:29 Epoch 927/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:10:53 Epoch 928/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:11:17 Epoch 929/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:11:41 Training for epoch 930 done, starting evaluation
+2026-04-15 06:11:41 Epoch 930/1087 (lr=1e-05), train loss 0.00024, valid loss 0.00173
+2026-04-15 06:11:41 Model performance:
+2026-04-15 06:11:41   metrics/test.rmse:           2.88
+2026-04-15 06:11:41   metrics/test.rmse_pcutoff:   2.11
+2026-04-15 06:11:41   metrics/test.mAP:           92.74
+2026-04-15 06:11:41   metrics/test.mAR:           93.00
+2026-04-15 06:12:05 Epoch 931/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:12:29 Epoch 932/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:12:52 Epoch 933/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:13:15 Epoch 934/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:13:39 Epoch 935/1087 (lr=1e-05), train loss 0.00015
+2026-04-15 06:14:03 Epoch 936/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:14:27 Epoch 937/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:14:50 Epoch 938/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:15:14 Epoch 939/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:15:38 Training for epoch 940 done, starting evaluation
+2026-04-15 06:15:38 Epoch 940/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00171
+2026-04-15 06:15:38 Model performance:
+2026-04-15 06:15:38   metrics/test.rmse:           2.67
+2026-04-15 06:15:38   metrics/test.rmse_pcutoff:   2.13
+2026-04-15 06:15:38   metrics/test.mAP:           93.63
+2026-04-15 06:15:38   metrics/test.mAR:           94.00
+2026-04-15 06:16:02 Epoch 941/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:16:25 Epoch 942/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:16:48 Epoch 943/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:17:11 Epoch 944/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:17:35 Epoch 945/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:17:58 Epoch 946/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:18:21 Epoch 947/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 06:18:45 Epoch 948/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:19:08 Epoch 949/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:19:31 Training for epoch 950 done, starting evaluation
+2026-04-15 06:19:31 Epoch 950/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00172
+2026-04-15 06:19:31 Model performance:
+2026-04-15 06:19:31   metrics/test.rmse:           2.66
+2026-04-15 06:19:31   metrics/test.rmse_pcutoff:   2.09
+2026-04-15 06:19:31   metrics/test.mAP:           93.63
+2026-04-15 06:19:31   metrics/test.mAR:           94.00
+2026-04-15 06:19:55 Epoch 951/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:20:18 Epoch 952/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:20:41 Epoch 953/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:21:04 Epoch 954/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:21:27 Epoch 955/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:21:51 Epoch 956/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:22:14 Epoch 957/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:22:37 Epoch 958/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:23:00 Epoch 959/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:23:24 Training for epoch 960 done, starting evaluation
+2026-04-15 06:23:24 Epoch 960/1087 (lr=1e-05), train loss 0.00020, valid loss 0.00172
+2026-04-15 06:23:24 Model performance:
+2026-04-15 06:23:24   metrics/test.rmse:           2.67
+2026-04-15 06:23:24   metrics/test.rmse_pcutoff:   2.14
+2026-04-15 06:23:24   metrics/test.mAP:           93.63
+2026-04-15 06:23:24   metrics/test.mAR:           94.00
+2026-04-15 06:23:48 Epoch 961/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:24:12 Epoch 962/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:24:35 Epoch 963/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:24:59 Epoch 964/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:25:23 Epoch 965/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:25:47 Epoch 966/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:26:11 Epoch 967/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:26:34 Epoch 968/1087 (lr=1e-05), train loss 0.00022
+2026-04-15 06:26:58 Epoch 969/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:27:22 Training for epoch 970 done, starting evaluation
+2026-04-15 06:27:22 Epoch 970/1087 (lr=1e-05), train loss 0.00019, valid loss 0.00172
+2026-04-15 06:27:22 Model performance:
+2026-04-15 06:27:22   metrics/test.rmse:           2.85
+2026-04-15 06:27:22   metrics/test.rmse_pcutoff:   2.10
+2026-04-15 06:27:22   metrics/test.mAP:           93.73
+2026-04-15 06:27:22   metrics/test.mAR:           94.00
+2026-04-15 06:27:45 Epoch 971/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:28:08 Epoch 972/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:28:32 Epoch 973/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:28:55 Epoch 974/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:29:19 Epoch 975/1087 (lr=1e-05), train loss 0.00016
+2026-04-15 06:29:43 Epoch 976/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:30:07 Epoch 977/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:30:31 Epoch 978/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:30:55 Epoch 979/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:31:18 Training for epoch 980 done, starting evaluation
+2026-04-15 06:31:18 Epoch 980/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00171
+2026-04-15 06:31:18 Model performance:
+2026-04-15 06:31:18   metrics/test.rmse:           2.86
+2026-04-15 06:31:18   metrics/test.rmse_pcutoff:   2.14
+2026-04-15 06:31:18   metrics/test.mAP:           92.61
+2026-04-15 06:31:18   metrics/test.mAR:           93.00
+2026-04-15 06:31:42 Epoch 981/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:32:06 Epoch 982/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:32:29 Epoch 983/1087 (lr=1e-05), train loss 0.00023
+2026-04-15 06:32:53 Epoch 984/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:33:17 Epoch 985/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:33:42 Epoch 986/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:34:05 Epoch 987/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:34:28 Epoch 988/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:34:52 Epoch 989/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:35:16 Training for epoch 990 done, starting evaluation
+2026-04-15 06:35:16 Epoch 990/1087 (lr=1e-05), train loss 0.00017, valid loss 0.00173
+2026-04-15 06:35:16 Model performance:
+2026-04-15 06:35:16   metrics/test.rmse:           2.87
+2026-04-15 06:35:16   metrics/test.rmse_pcutoff:   2.16
+2026-04-15 06:35:16   metrics/test.mAP:           92.61
+2026-04-15 06:35:16   metrics/test.mAR:           93.00
+2026-04-15 06:35:40 Epoch 991/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:36:04 Epoch 992/1087 (lr=1e-05), train loss 0.00021
+2026-04-15 06:36:27 Epoch 993/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:36:51 Epoch 994/1087 (lr=1e-05), train loss 0.00017
+2026-04-15 06:37:15 Epoch 995/1087 (lr=1e-05), train loss 0.00020
+2026-04-15 06:37:38 Epoch 996/1087 (lr=1e-05), train loss 0.00019
+2026-04-15 06:38:01 Epoch 997/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:38:24 Epoch 998/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:38:48 Epoch 999/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:39:11 Training for epoch 1000 done, starting evaluation
+2026-04-15 06:39:12 Epoch 1000/1087 (lr=1e-05), train loss 0.00021, valid loss 0.00172
+2026-04-15 06:39:12 Model performance:
+2026-04-15 06:39:12   metrics/test.rmse:           2.86
+2026-04-15 06:39:12   metrics/test.rmse_pcutoff:   2.11
+2026-04-15 06:39:12   metrics/test.mAP:           92.74
+2026-04-15 06:39:12   metrics/test.mAR:           93.00
+2026-04-15 06:39:35 Epoch 1001/1087 (lr=1e-05), train loss 0.00018
+2026-04-15 06:39:59 Epoch 1002/1087 (lr=1e-05), train loss 0.00020

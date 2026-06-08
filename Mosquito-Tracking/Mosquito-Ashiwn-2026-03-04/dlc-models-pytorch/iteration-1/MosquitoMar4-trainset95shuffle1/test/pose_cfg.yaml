@@ -1,0 +1,38 @@
+dataset: /Users/ashwinajai/Library/Mobile 
+  Documents/com~apple~CloudDocs/Documents/Mosquito 
+  Behavior/Mosquito-Ashiwn-2026-03-04
+dataset_type: multi-animal-imgaug
+num_joints: 14
+all_joints:
+- - 0
+- - 1
+- - 2
+- - 3
+- - 4
+- - 5
+- - 6
+- - 7
+- - 8
+- - 9
+- - 10
+- - 11
+- - 12
+- - 13
+all_joints_names:
+- Head
+- Front_R_Base
+- Front_R_Knee
+- Front_L_Base
+- Front_L_Knee
+- Mid_R_Base
+- Mid_R_Knee
+- Mid_L_Base
+- Mid_L_Knee
+- Hind_R_Base
+- Hind_R_Knee
+- Hind_L_Base
+- Hind_L_Knee
+- Abdomen_tip
+net_type: resnet_50
+global_scale: 1
+scoremap_dir: test
